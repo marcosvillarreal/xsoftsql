@@ -28,6 +28,8 @@
 *    combo de id mas bajo.
 *  - No cuentan: renglones de cambio (escambio = 1), de promocion (espromocion = 1)
 *    ni los que vinieron de un producto combo (escombo = 1).
+*  - Tampoco los renglones con el total editado a mano (editotal = 1) (19/11/2026):
+*    ya tienen un precio pactado, no se les suma el descuento del combo.
 *
 * Parametro: paravario nombre = 'FACPUB_COMBOSUELTOS', estado = 1 -> activado.
 * (independiente de Fac_Combo, que sigue manejando la forma de Distribuidora;
@@ -40,7 +42,11 @@
 *   combosfecha      = ""    && DTOS de la fecha con la que se cargo CsrProdCombos
 *   combosenproceso  = .F.   && corta la recursividad
 *------------------------------------------------------------------------------
-* ENGANCHES en regfacpub: ver enganches_regfacpub.txt
+* METODOS: combos_leerparametro, combos_iniciar, combos_cargar, combos_controlar,
+*          combos_verificar, combos_enrenglon (19/11), combos_recalcularrenglon
+* ENGANCHES en regfacpub: ver enganches_regfacpub.txt. Desde el 19/11 ya estan
+* puestos en regfacpub (protegidos con PEMSTATUS), incluido el bloqueo de cantidad
+* de un renglon en combo (usa thisform.nTope*Ant, que guarda Column5.When).
 *==============================================================================
 
 
@@ -204,7 +210,7 @@ ENDIF
 SELECT RECNO() as nrec, idarticulo, cantidad, 0000 as grupo, 0 as asignado ;
 	FROM CsrAuxCuerfac ;
 	WHERE NOT DELETED() AND idarticulo#0 AND cantidad>0 ;
-	AND escombo=0 AND espromocion#1 AND escambio#1 ;
+	AND escombo=0 AND espromocion#1 AND escambio#1 AND editotal#1 ;
 	AND (idprodcombo=0 OR idprodcombo=nIdCombo) ;
 	AND idarticulo IN (SELECT idarticulo FROM CsrComboReq) ;
 	ORDER BY 1 INTO CURSOR CsrComboFilas READWRITE
@@ -312,6 +318,37 @@ ENDPROC
 
 
 *------------------------------------------------------------------------------
+PROCEDURE combos_enrenglon
+*------------------------------------------------------------------------------
+* .T. si el renglon lnRec de CsrAuxCuerfac esta en un combo armado por esta logica
+* (marca en CsrComboMarca, mismo articulo y mismo combo). Lo usa grid2_control para
+* no dejar cambiar la cantidad de un renglon que esta en un combo (19/11/2026).
+LPARAMETERS lnRec
+LOCAL lnSelect,llEsta
+
+IF NOT this.combosueltos OR NOT USED('CsrComboMarca') OR NOT USED('CsrAuxCuerfac')
+	RETURN .F.
+ENDIF
+IF lnRec <= 0 OR lnRec > RECCOUNT('CsrAuxCuerfac')
+	RETURN .F.
+ENDIF
+
+lnSelect = SELECT()
+llEsta = .F.
+GO lnRec IN CsrAuxCuerfac
+SELECT CsrComboMarca
+LOCATE FOR nrec = lnRec AND idcombo # 0
+IF FOUND()
+	llEsta = (CsrComboMarca.idarticulo = CsrAuxCuerfac.idarticulo ;
+		AND CsrAuxCuerfac.idprodcombo = CsrComboMarca.idcombo AND CsrAuxCuerfac.escombo = 0)
+ENDIF
+SELECT (lnSelect)
+
+RETURN llEsta
+ENDPROC
+
+
+*------------------------------------------------------------------------------
 PROCEDURE combos_recalcularrenglon
 *------------------------------------------------------------------------------
 * Recalcula un renglon con su despor actual, igual que grid2_control de regfacpub.
@@ -332,6 +369,14 @@ lnunibulto = IIF(Oscatter.unibulto=0,1,Oscatter.unibulto)
 lnunibulto = IIF(Oscatter.univenta=1,1,lnunibulto)
 lnpesable  = Oscatter.pesable
 lnkilos    = IIF(lnpesable=0,0,Oscatter.cantkilos)
+
+&& Igual que grid2_control: si se edita el total y no cambio, volvemos al total sin descuento
+&& para que Calculaimpuesto aplique el nuevo despor (si no, el descuento del combo no se aplica)
+IF thisform.editatotal
+	IF IIF(thisform.incluyeiva,Oscatter.UniCiva,Oscatter.UniSiva) = Oscatter.total
+		Oscatter.total = IIF(thisform.incluyeiva,Oscatter.UniCiva2,Oscatter.UniSiva2)
+	ENDIF
+ENDIF
 
 thisform.unitariofac.Calculaimpuesto(Oscatter,OscatterCab,lncantidad,lnunibulto,lnpesable,lnkilos)
 

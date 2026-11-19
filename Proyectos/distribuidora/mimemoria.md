@@ -23,8 +23,89 @@ Armada el 06/11/2026 con las notas de `E:\GitHub\xsoftai\Proyectos\GMSmart\mimem
 - **29/10, `FORMS\abmcomproba`:** el combo grababa por posición en vez de por id. Se corrigió con `BoundTo=.T.` y `LOCATE` en `validar` (línea 2921).
 - **03/11, `FORMS\ventas\regfacvtapesaje`:** copia de `regfacvta` (primero se llamó `regfacvta_ia`, Marcos la renombró) con % Kilos F y Kilos F, solo en pantalla, no se graban. El `regfacvta` original no se tocó. Respaldos con el nombre viejo en `respaldo_20261103_kilosf` (líneas 3126-3127, 3145).
 
+- **19/11, borrado de ventas en `regfacvta` (Alternativa):** `grabarborrado` llama a `actualizafac.borropesaje` (en `J:\xsoftsql\Desarrollo\clases\odata.vcx`), que ejecuta `sp_gms_pesaje_desimputar`. Si el SP no existe, no se graba la anulación. Como `grabarborrado` y `grabardelete` terminan siempre con `RETURN .t.`, no se ve ningún error. Arreglo inmediato: el SP vacío (`@idmaopera NUMERIC(12,0)`, `@filas INT OUTPUT`) se creó en Alternativa, JUMA, Tapia, SSG, Fiori, Kleja y Quaglia; Alternativa confirmó que el borrado funciona. Solo lo necesitan las empresas que usan el `regfacvta` de distribuidora. León (proyecto leon), Santarossa (xsoftsr\starossa) y Mil Delicias (proyecto hernan) usan otros proyectos y no llaman a `borropesaje`; León y Santarossa se verificaron el 19/11, Mil Delicias lo confirmó Marcos. Nueva Sirena (usa `regfacpub`, del proyecto distribuidora): el SP vacío se creó el 19/11 en el central (serverlns/nuevasirena) y en las 8 sucursales (nuevasirena3, 4, 5, 6, 7, 9, 10 y 11). No se creó en la base `nuevasirena6` que también está en serverlns. Falta revisar la base de desarrollo.
+
 ## Pendientes
-- **`regfacpub`, empresa `codempresa = 16` (pedido de Marcos, 06/11/2026):** establecer un tipo de cantidad de 100. Sin implementar.
+- **Borrado de ventas (19/11): no se toca el código.** Marcos decidió que se resuelve con el SP vacío. Para una empresa nueva de distribuidora sin pesajes, correr `SCRIP_SQL\sp_gms_pesaje_desimputar_vacio.sql`.
+- **`regfacpub`, tope de cantidad (#43, definido por Marcos el 19/11/2026, EN CURSO):** control de seguridad para que en el mostrador no se vendan más de N unidades o kilos por renglón.
+  - **Parámetro:** `FACPUB_TOPECANT` en `ParaVario`, con el tope en `importe` (0 o sin cargar = liberado). Se carga desde la pantalla `FORMS\util\paravario_facvta`, NO con un insert.
+    - Página 2, `c_pub`: label en L=12/T=123 y textbox `_txtTopeCant` en L=180/T=119 (modelo: `c_ped._txtPedidoTopeLote`).
+    - `iniciavariables`: STORE 0 TO nTopeCantPub, el IIF en el SCAN y `.c_pub._txtTopeCant.Value`.
+    - `grabardato`: leer el textbox y agregar un bloque cClave como el de `FACPED_TOPECOMP`, antes de `*---Fin`.
+  - **`regfacpub`:**
+    - `leerparametrosconfig`: `.AddProperty("nTopeCant",0)` y `.nTopeCant = IIF(TRIM(nombre)="FACPUB_TOPECANT",importe,.nTopeCant)`.
+    - `grid2_control`: en el PRIMER bloque donde se calcula `lnCantFinal`, antes del control de mínimo, comparar ABS(unidades), o kilos si es pesable, contra `.nTopeCant`. Aplica a TODOS los comprobantes (ventas, NC y cambios). Si se pasa: aviso, `lpidocantidad=.t.` y RETURN .f.
+  - **Forma de entrega (Marcos):** copias `regfacpub_v1` y `paravario_facvta_v1` en las mismas carpetas. Marcos las prueba y después las renombra.
+  - **Hecho (19/11/2026 13:40), A PROBAR por Marcos:** quedaron `FORMS\ventas\regfacpub_v1.scx/.sct` y `FORMS\util\paravario_facvta_v1.scx/.sct`, armados a partir de los originales del 18/11 20:06 con FoxBin2Prg y `COMPILE FORM` sin errores. Los originales no se tocaron.
+    - Comparación contra el original: solo cambian los métodos y objetos previstos, más lo cosmético de siempre (registro de fuentes vacío, espacios en `SelectCmd`).
+    - Textos `.sc2` y scripts de edición en `conocimiento\fac43_topecant\`.
+    - **19/11 ~14:50:** Marcos validó `paravario_facvta_v1`, que había retocado a las 14:48: corrió `_txtTopeCant` a Left 190 y le acortó el caption. `regfacpub_v1` sigue en prueba.
+    - **19/11 15:04, corrección r2 en `regfacpub_v1`** (la idea fue de Marcos):
+      - **Problema:** al rechazar por tope, `Column5.LostFocus` manda el foco al código y aparece Grabar, y el renglón quedaba con la cantidad rechazada (101) y el precio anterior.
+      - **Ahora:**
+        - El `When` de `Column5` y de `Column10` y el `GotFocus` de `Column7` guardan `cantidad`, `cantkilos`, `total` y el `recno` del renglón (`thisform.nTope*Ant`).
+        - Al rechazar, `grid2_control` vuelve el renglón a esos valores. Si es otro renglón o el valor anterior también superaba el tope, deja la cantidad en 0.
+      - **Respaldo** de la versión anterior: `conocimiento\fac43_topecant\regfacpub_v1_r1.scx/.sct`.
+      - **Prueba de Marcos (19/11, 15:10): NO anda.** Vuelve a 0 y el precio queda el anterior; o sea, entró por el ELSE. Marcos revisa el código él mismo.
+    - **19/11 15:06:** pasé `paravario_facvta_v2` (la versión que grabó Marcos a las 15:06:53) como `paravario_facvta`, por su validación. El original del 18/11 quedó en `FORMS\util\respaldo_20261119\`. Con esto también queda productiva la parte de `paravario` de #44 (tilde de combos y ruta del PDF).
+- **Combos sueltos y copia en PDF (#44, código del 18/11 en `Docs\propuestas\20261118\`):** se monta encima de las `_v1` de #43, porque toca los mismos forms.
+  - **Hecho (19/11/2026 14:57), A PROBAR por Marcos:** `FORMS\util\paravario_facvta_v2`, armada desde la `_v1` validada.
+    - Agrega el tilde `c_pub.chkComboSueltos` (Left 279, Top 114), que lee y graba `FACPUB_COMBOSUELTOS` en `estado`.
+    - Corrige la lectura de la ruta de `FACVTA_PDF`: se cargaba en `cDestinoPagosReporte` y al grabar se pisaba con vacío. Por eso NS tenía la ruta vacía.
+    - Compiló sin errores. Fuentes en `conocimiento\fac44_combos_pdf\`.
+  - **19/11 15:20:** Marcos validó la corrección del tope en `regfacpub_v1`: él mismo sacó el guardado del `GotFocus` de `Column7`, que pisaba el valor anterior con el nuevo. Marcos pidió **reutilizar `regfacpub_v1`** en lugar de crear una `_v2`.
+  - **PDF, decisión de Marcos del 19/11: redirigir.** El impresor (`localproyeto.objimpresor`, 18/11) ya guarda cada comprobante en PDF:
+    - Nombre: `reportfcae` y `reportfa` arman `cabrevia + ' ' + proximonro`.
+    - Cuándo: en la primera copia de cada impresión.
+    - Dónde: `pathpdf`, que sale de `PATHFACPDF`+terminal, o `c:\comprobantespdf\` si no está.
+    - Por eso `pdf_facvta.prg` (la copia a otra carpeta) quedó descartado.
+  - **Hecho 19/11 15:25, A PROBAR:** en `leerparametrosconfig` de `regfacpub_v1` y del nuevo `regfacvta_v1`, si `FACVTA_PDF` tiene `estado = 1` y ruta en `detalle`, entonces `objimpresor.pathpdf = ADDBS(ruta)`.
+    - Compilaron sin errores.
+    - Respaldo de la `regfacpub_v1` anterior: `conocimiento\fac44_combos_pdf\regfacpub_v1_antes_pdf.*`.
+    - **19/11 ~15:28:** Marcos confirmó que funciona en `regfacpub_v1` y `regfacvta_v1`.
+    - **19/11 15:30:** creé `FORMS\ventas\regfacvtapesaje_v1` desde el original del 18/11, con el mismo cambio en `leerparametrosconfig`. Compiló sin errores.
+  - **EN PRODUCCIÓN 19/11/2026 (pedido de Marcos):** copié `regfacpub_v1`, `regfacvta_v1` y `regfacvtapesaje_v1` sobre los originales de `FORMS\ventas`.
+    - **Incluye:** el tope de #43 (solo en `regfacpub`) y la redirección del PDF por `FACVTA_PDF` (en los tres).
+    - **Respaldo** de los originales del 18/11: `FORMS\ventas\respaldo_20261119\`.
+    - Las `_v1` quedaron en la carpeta.
+  - **Fac_Combo (el combo que se carga por el producto combo), problemas que encontró Marcos al probar el 19/11:**
+    - Un artículo suelto igual a un hijo queda ubicado entre el padre y los hijos.
+    - Si se carga un segundo combo idéntico, los hijos del primero desaparecen y queda un solo juego de hijos.
+    - **Causa:** en `grid2_procesolinea`, `CsrAuxCuerCombo` no se vaciaba después de usarlo, así que cada renglón procesado borraba y volvía a agregar los hijos (por eso también "no se podían borrar"). Además los hijos se vinculaban al padre solo por `idprodgenera`, que es el artículo del padre.
+    - **Hecho 19/11 16:03 en `regfacpub_v1`. Marcos lo probó bien el 19/11:**
+      - Campo `regpadre`, solo en el cursor, en `CsrAuxCuerfac`, `CsrAuxCuerPromo` y `CsrAuxCuerCombo`.
+      - `cargarcombo` guarda en cada hijo el `RECNO` del padre.
+      - Los `LOCATE` de `procesolinea` filtran por `regpadre`, y después de cargar los hijos se hace `ZAP` de `CsrAuxCuerCombo`.
+      - `borrarlinea` no deja borrar hijos (`escombo = 1` con `idprodgenera` distinto de 0) y al borrar un padre borra sus hijos y sus variedades.
+    - Esta `regfacpub_v1` incluye también los enganches de combos sueltos (`combos_controlar`), protegidos con `PEMSTATUS`: no hacen nada hasta que se incorporen los métodos en `onegocioslocal`.
+    - **`regfacvta_v1` (19/11 16:12, A PROBAR):** armado desde producción. En `regfacvta`:
+      - `procesolinea` ya vaciaba `CsrAuxCuerCombo`, pero los `LOCATE` (que también filtran por `despor`) mezclaban dos combos idénticos.
+      - `borrarlinea` borraba todos los hijos con ese `idprodgenera`.
+      - **Cambios:**
+        - `regpadre` en los cursores y en `cargarcombo`.
+        - Filtro por `regpadre` en `procesolinea`.
+        - `borrarlinea` no deja borrar hijos y al borrar un padre borra solo sus hijos. Si el hijo tiene `regpadre = 0` (comprobante ya grabado), borra como antes, por `idprodgenera`.
+      - Compiló sin errores.
+    - **EN PRODUCCIÓN 19/11/2026 (pedido de Marcos):** copié `regfacpub_v1` y `regfacvta_v1` sobre los originales.
+      - **Incluye:** la corrección de Fac_Combo con `regpadre` y, solo en `regfacpub`, los enganches de combos sueltos, que no hacen nada sin los métodos.
+      - **Respaldo** de la producción anterior (tope y PDF, 15:24–15:25): `FORMS\ventas\respaldo_20261119_combos\`.
+      - **`regfacvtapesaje`: EN PRODUCCIÓN 19/11 16:19**, directo y sin `_v1`, por pedido de Marcos.
+        - Se aplicó `editar_regpadre_pes.py`, el mismo script de `regfacvta`. Compiló sin errores y cambian solo los cuatro métodos esperados.
+        - Respaldo de la versión anterior (15:30, con la ruta del PDF) en `FORMS\ventas\respaldo_20261119_combos\`.
+        - Análisis previo:
+        - Su código de combos es idéntico al del `regfacvta` anterior a la corrección: `cargarcombo`, `controlcombo`, `grid2_procesolinea`, `grid2_borrarlinea` y `Column1.GotFocus` sin ninguna diferencia. Por eso tiene los mismos problemas con dos combos idénticos.
+        - `crearcursor` solo suma una línea de campos de kilos (`NPCTKILOSF`, `CANTKILOSF`). Las anclas son las mismas, así que se aplica tal cual `conocimiento\fac44_combos_pdf\editar_regpadre_vta.py`, partiendo del `regfacvtapesaje` de producción (15:30, el que tiene la ruta del PDF).
+    - **Límite:** `regpadre` no se graba, así que en un comprobante ya grabado que se vuelve a abrir vale 0.
+  - **Combos sueltos, decisiones de Marcos del 19/11:**
+    - Un renglón suelto que está en un combo no puede cambiar la cantidad: se avisa y vuelve a la cantidad que tenía al entrar, usando el mismo `nTope*Ant` de #43. Lo que se quiera de más se carga en otro renglón.
+    - Se puede borrar, y el resto de los renglones del combo vuelve a su bonificación anterior.
+    - Los renglones que cargó `Fac_Combo` no se tocan.
+  - **Hecho 19/11 16:22, A PROBAR:**
+    - `combos_sueltos.prg` en `Docs\propuestas\20261118\`, con copia del anterior en el scratchpad: tiene el paso de `editatotal` en `combos_recalcularrenglon` y el método nuevo `combos_enrenglon(lnRec)`. Compila.
+    - `regfacpub_v1`, desde producción: agrega el bloqueo de cantidad en `grid2_control`, antes del tope. Los enganches de `grid2_control` y `grid2_borrarlinea` ya estaban en producción.
+    - **Para probar:** Marcos incorpora en `onegocioslocal`, clase `oregfacvta`, los 7 métodos y las 4 propiedades del `.prg`, y tilda `FACPUB_COMBOSUELTOS`.
+  - **Pendientes viejos de combos sueltos:** `regfacpub_v2` (desde la `_v1` de #43, cuando se valide) con los enganches en `grid2_control` y `grid2_borrarlinea` y el del PDF en `imprimir`; `regfacvta_v1` con el enganche del PDF; agregar a `combos_recalcularrenglon` el paso de `editatotal` (volver el total a `UniCiva2`/`UniSiva2` antes de `Calculaimpuesto`); y que Marcos incorpore los `.prg` en `onegocioslocal`.
+    - Cuando Marcos lo valide, él renombra las copias a `regfacpub` y `paravario_facvta`.
 
 - **Envío automático del comprobante por email al grabar (pedido 06/11/2026, EN CURSO, pausado por otra urgencia de Marcos):** con email y tilde del cliente, enviar sin ninguna ventana; solo si hay error se avisa al operador. Detalle completo en `conocimiento\envio_comprobantes_email.md`.
   - **Decidido por Marcos:** tilde en el cliente (`ctacte`); todos los comprobantes; se envía aunque respondan No a imprimir o elijan solo grabar; no se envía si el comprobante no tiene `maopera.numcomp`; solo con `EmailSender` (si la terminal no lo usa, no funciona); objeto en `onegocio`, el mismo `sendemail`.
@@ -48,3 +129,10 @@ Vienen de notas viejas; revisar en `GMSmart/mimemoria.md` si siguen vigentes.
 - **Anulación de LUM:** `sp_gms_liqlactea_anular.sql` y los cambios del formulario figuraban sin instalar el 29/10 (línea 2893).
 - **Estado AFIP en LUM:** como en `regfacvta`, quedó en espera a pedido de Marcos (línea 2891).
 - **Bajar pedidos web:** análisis sin decisión registrada en esta memoria (línea 3064).
+
+- 19/11 #44 combos sueltos: fix cantidad digitada con -n en col1 (codigo). Column1.Text1.Valid guarda nTopeRecAnt/CantAnt/KilosAnt/TotalAnt antes de pisar la cantidad; Column5.When no los repisa si nCantDigitada#0 en el mismo renglon. Cubre bloqueo combo y restore tope #43. En regfacpub_v1 (prueba). Respaldo previo: conocimiento\fac44_combos_pdf\regfacpub_v1_antes_digitada.*
+- 19/11 regfacpub_v1 (bloqueo cantidad combos sueltos + fix -n) PASO A PRODUCCION. Respaldo del anterior: FORMS\ventas\respaldo_20261119_combos2\. Pendiente: Marcos incorpora combos_sueltos.prg en onegocioslocal; decidir bloqueo precio/total en renglones de combo.
+- 19/11 #44 CERRADO (hecho): combos_sueltos.prg ya incorporado por Marcos y probado; todo en produccion.
+- 19/11 combos sueltos v1 (prueba): renglon en combo no edita precio (Column4.When .f.) ni total (Column7.GotFocus KEYBOARD ENTER). combos_sueltos.prg: combos_cargar excluye editotal=1 (total editado no entra en combo) -> Marcos lo incorpora en onegocioslocal. Respaldo prg: Docs\propuestas\20261118\combos_sueltos_antes_editotal.prg. Produccion regfacpub = version anterior (16:44).
+- 19/11 onegocioslocal editado directo (pedido de Marcos): oregfacvta.combos_verificar excluye editotal=1. Respaldo: clases\respaldo_20261119\onegocioslocal.*. Via FoxBin2Prg vcx->vc2->vcx + COMPILE CLASSLIB ok.
+- 19/11 regfacpub_v1 (bloqueo precio/total en renglon de combo) PASO A PRODUCCION. Respaldo anterior (16:44): FORMS\ventas\respaldo_20261119_combos3\.

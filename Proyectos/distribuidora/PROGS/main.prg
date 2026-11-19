@@ -23,7 +23,7 @@ lldesarrollo=(_vfp.startmode()#4)
 
 _vfp.AutoYield = .f.
 
-lcVersion = "2.4.36"
+lcVersion = "2.4.37"
 
 lctituloGestion = "Gestion de Ventas"
 
