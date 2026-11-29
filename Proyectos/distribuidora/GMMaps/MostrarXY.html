@@ -10,7 +10,7 @@
 	<style>
 		 #map { 
 			width: 100%;
-			height: 350px;
+			height: 585px;
 			box-shadow: 5px 5px 5px #888;
 		 }
 	</style>
@@ -21,11 +21,11 @@
 		
 		<script>
 			var map = L.map('map').
-			 setView([,],
+			 setView([-40.7878027,-62.9571322],
 			 15);
-			Coordenada.innerHTML = 'LatLng(,)';
+			Coordenada.innerHTML = 'LatLng(-40.7878027,-62.9571322)';
          	
-           					var greenIcon = new L.Icon({
+           				var greenIcon = new L.Icon({
 			  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
 			  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
 			  iconSize: [25, 41],
@@ -104,17 +104,7 @@
 			  iconAnchor: [12, 41],
 			  popupAnchor: [1, -34],
 			  shadowSize: [41, 41]
-			});
-	
-	var greenNumber_1 = new L.Icon({
-	  iconUrl: 'icons_green/number_1.png',
-	  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-	  iconSize: [25, 41],
-	  iconAnchor: [12, 41],
-	  popupAnchor: [1, -34],
-	  shadowSize: [41, 41]
-	});
-						
+			});			
            	
            	
            	
@@ -131,7 +121,7 @@
 			
 				
 	
-	L.marker([,] ,{icon: greenNumber_1} ,{draggable: 'true'},{alt:'1'} ).bindPopup('SGTO CABRAL 0,COLONIA SANTA TERESA,LA PAMPA').addTo(map);
+	L.marker([-40.7878027,-62.9571322] ,{icon: greenIcon} ,{draggable: 'true'},{alt:'1'} ).bindPopup('Calle I. 4  Nº 284 - P. Ind.').addTo(map);
 			
 			var popup = L.popup();
 

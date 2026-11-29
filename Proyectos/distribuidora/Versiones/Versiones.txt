@@ -538,6 +538,32 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 19/11/2026
 	LNS - Todas
 	Muller
+	
+		BEGIN TRANSACTION
+	GO
+	ALTER TABLE dbo.comprobante ADD
+		regisl numeric(1, 0) NULL
+	GO
+	ALTER TABLE dbo.comprobante ADD CONSTRAINT
+		DF_comprobante_regisl DEFAULT 0 FOR regisl
+	GO
+	ALTER TABLE dbo.comprobante SET (LOCK_ESCALATION = TABLE)
+	GO
+	COMMIT
+	go
+	BEGIN TRANSACTION
+	GO
+	ALTER TABLE dbo.rubro ADD
+		esconcepto numeric(1, 0) NULL
+	GO
+	ALTER TABLE dbo.rubro ADD CONSTRAINT
+		DF_rubro_esconcepto DEFAULT 0 FOR esconcepto
+	GO
+	ALTER TABLE dbo.rubro SET (LOCK_ESCALATION = TABLE)
+	GO
+	COMMIT
+
+
 19/11/2026
 	Script Pesajes-Vacio
 	LNS-Todas
@@ -549,6 +575,16 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	Quaglia
 	Tapia
 	
+20/11/2026
+	Ctacte
+		fechanac datetime null
+20/11/2026
+	Juma
+27/11/2026
+	Sur
+	
+
+
 	
 	
 	

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css" />
+	
+	
+		<link rel="stylesheet" href="dist/css/leaflet.extra-markers.min.css">
+	<script src="dist/js/leaflet.extra-markers.min.js"></script>
+	
+	<style>
+		 #map { 
+			width: 100%;
+			height: 850px;
+			box-shadow: 5px 5px 5px #888;
+		 }
+	</style>
+</head>
+	<body>
+		<div id = 'map'></div>
+		<div id="Coordenada">Click para buscar direccion</div>
+		
+		<script>
+			var map = L.map('map').
+			 setView([-40.7850313,-62.9888799],
+			 15);
+			Coordenada.innerHTML = 'LatLng(-40.7850313,-62.9888799)';
+         	
+           	var marker_1 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-igloo',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '0',
+	svg: false
+});
+		
+
+var marker_2 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '1',
+	svg: false
+});
+		
+
+var marker_3 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '2',
+	svg: false
+});
+		
+
+var marker_4 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '3',
+	svg: false
+});
+		
+
+var marker_5 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '4',
+	svg: false
+});
+		
+
+var marker_6 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '5',
+	svg: false
+});
+		
+
+var marker_7 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '6',
+	svg: false
+});
+		
+
+var marker_8 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '7',
+	svg: false
+});
+		
+
+var marker_9 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '8',
+	svg: false
+});
+		
+
+var marker_10 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '9',
+	svg: false
+});
+		
+
+var marker_11 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '10',
+	svg: false
+});
+		
+
+var marker_12 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '11',
+	svg: false
+});
+		
+
+var marker_13 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '12',
+	svg: false
+});
+		
+
+var marker_14 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '13',
+	svg: false
+});
+		
+
+var marker_15 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '14',
+	svg: false
+});
+		
+
+var marker_16 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '15',
+	svg: false
+});
+		
+
+var marker_17 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '16',
+	svg: false
+});
+		
+
+var marker_18 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '17',
+	svg: false
+});
+		
+
+var marker_19 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '18',
+	svg: false
+});
+		
+
+var marker_20 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '19',
+	svg: false
+});
+		
+
+var marker_21 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '20',
+	svg: false
+});
+		
+
+var marker_22 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '21',
+	svg: false
+});
+		
+
+var marker_23 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '22',
+	svg: false
+});
+		
+
+var marker_24 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '23',
+	svg: false
+});
+		
+
+var marker_25 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '24',
+	svg: false
+});
+		
+
+var marker_26 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '25',
+	svg: false
+});
+		
+
+var marker_27 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '26',
+	svg: false
+});
+		
+
+var marker_28 = L.ExtraMarkers.icon({
+	shape: 'circle',
+	markerColor: 'green',
+	prefix: 'glyphicon',
+	icon: 'fa-number',
+	iconColor: '#fff',
+	iconRotate: 0,
+	extraClasses: '',
+	number: '27',
+	svg: false
+});
+					
+           	
+           		var latlngs = [
+	    																																																								
+		[-40.7850313,-62.9888799],
+		[-40.7843136,-62.9899517],
+		[-40.7843136,-62.9899517],
+		[-40.782189,-62.9921746],
+		[-40.7822087,-62.9921166],
+		[-40.7769657,-62.9907252],
+		[-40.7767709,-62.9907618],
+		[-40.7770838,-62.9935654],
+		[-40.7833166,-62.9932629],
+		[-40.7838452,-62.9938631],
+		[-40.7848082,-62.995125],
+		[-40.7849558,-62.9954475],
+		[-40.7850064,-62.9955813],
+		[-40.7858335,-62.9964197],
+		[-40.7858413,-62.9964085],
+		[-40.7863703,-62.9957],
+		[-40.7863703,-62.9957],
+		[-40.7866495,-62.9947968],
+		[-40.7874471,-62.9945021],
+		[-40.7878391,-62.9946825],
+		[-40.793731,-62.9954603],
+		[-40.7938201,-62.9953798],
+		[-40.7934505,-62.996013],
+		[-40.7872971,-62.9964482],
+		[-40.7911669,-62.9932021],
+		[-40.7917737,-62.9933877],
+		[-40.8220081,-62.9896153],
+		[-40.8220081,-62.9896153]
+	];
+           	
+			L.tileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			attribution: 'Map data &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors, <a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, Imagery © <a href="http://cloudmade.com">CloudMade</a>',
+			maxZoom: 18
+			}).addTo(map);
+			
+			L.control.scale().addTo(map);
+			
+			
+				var polyline = L.polyline(latlngs, {color: 'red'}).addTo(map);
+			
+	map.fitBounds(polyline.getBounds());
+			
+			
+																															
+	
+	L.marker([-40.7850313,-62.9888799] ,{icon: marker_1} ,{draggable: 'true'},{alt:'4081    '} ).bindPopup('4081,J.D LA PIEDRA Y ALVAREZ GARCIA,,26-11-2026 10:29:18,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7843136,-62.9899517] ,{icon: marker_2} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 10:39:39,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7843136,-62.9899517] ,{icon: marker_3} ,{draggable: 'true'},{alt:'1632    '} ).bindPopup('1632,JUAN DE LA PIEDRA 897 HUARACHI,,26-11-2026 10:39:44,                 , Demora:0000:00:04').addTo(map);
+	
+	L.marker([-40.782189,-62.9921746] ,{icon: marker_4} ,{draggable: 'true'},{alt:'4249    '} ).bindPopup('4249,JUAN DE LA PIEDRA 1002 CAMPOS,,,26-11-2026 10:51:04,                 , Demora:0000:11:19').addTo(map);
+	
+	L.marker([-40.7822087,-62.9921166] ,{icon: marker_5} ,{draggable: 'true'},{alt:'4282    '} ).bindPopup('4282,JULIAN MURGA 811 RAMIREZ,ROCIO,,26-11-2026 11:01:59,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7769657,-62.9907252] ,{icon: marker_6} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:10:42,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7767709,-62.9907618] ,{icon: marker_7} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:10:50,                 , Demora:0000:00:07').addTo(map);
+	
+	L.marker([-40.7770838,-62.9935654] ,{icon: marker_8} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:12:32,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7833166,-62.9932629] ,{icon: marker_9} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:17:45,                 , Demora:0000:05:13').addTo(map);
+	
+	L.marker([-40.7838452,-62.9938631] ,{icon: marker_10} ,{draggable: 'true'},{alt:'2809    '} ).bindPopup('2809,JULIÁN MURGA 720 FLORES, JAVIE,,26-11-2026 11:20:03,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7848082,-62.995125] ,{icon: marker_11} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:30:00,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7849558,-62.9954475] ,{icon: marker_12} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:34:49,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7850064,-62.9955813] ,{icon: marker_13} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:36:27,                 , Demora:0000:01:37').addTo(map);
+	
+	L.marker([-40.7858335,-62.9964197] ,{icon: marker_14} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:39:01,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7858413,-62.9964085] ,{icon: marker_15} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:39:14,                 , Demora:0000:00:12').addTo(map);
+	
+	L.marker([-40.7863703,-62.9957] ,{icon: marker_16} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 11:43:22,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7863703,-62.9957] ,{icon: marker_17} ,{draggable: 'true'},{alt:'4294    '} ).bindPopup('4294,BELGRANO 961 MAYER,MARIANA SOL,,26-11-2026 11:43:46,                 , Demora:0000:00:24').addTo(map);
+	
+	L.marker([-40.7866495,-62.9947968] ,{icon: marker_18} ,{draggable: 'true'},{alt:'87      '} ).bindPopup('87,BELGRANO 934 TOLNAI,PAMELA LOR,,26-11-2026 11:48:42,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7874471,-62.9945021] ,{icon: marker_19} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 12:04:59,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7878391,-62.9946825] ,{icon: marker_20} ,{draggable: 'true'},{alt:'1933    '} ).bindPopup('1933,ANGEL PACHECO 576 MURQUITI AYL,,26-11-2026 12:21:04,                 , Demora:').addTo(map);
+	
+	L.marker([-40.793731,-62.9954603] ,{icon: marker_21} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 12:37:11,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7938201,-62.9953798] ,{icon: marker_22} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 12:40:35,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7934505,-62.996013] ,{icon: marker_23} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 12:47:08,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7872971,-62.9964482] ,{icon: marker_24} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 13:34:33,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7911669,-62.9932021] ,{icon: marker_25} ,{draggable: 'true'},{alt:'        '} ).bindPopup(',,,26-11-2026 13:46:14,                 , Demora:').addTo(map);
+	
+	L.marker([-40.7917737,-62.9933877] ,{icon: marker_26} ,{draggable: 'true'},{alt:'2485    '} ).bindPopup('2485,SAN MARTIN 746 RAMIREZ MANUELA,,26-11-2026 13:46:16,                 , Demora:0000:00:02').addTo(map);
+	
+	L.marker([-40.8220081,-62.9896153] ,{icon: marker_27} ,{draggable: 'true'},{alt:'2105    '} ).bindPopup('2105,FRANCISCA SÁNCHEZ DE RIAL 983,,26-11-2026 23:11:06,                 , Demora:').addTo(map);
+	
+	L.marker([-40.8220081,-62.9896153] ,{icon: marker_28} ,{draggable: 'true'},{alt:'4294    '} ).bindPopup('4294,BELGRANO 961 MAYER,MARIANA SOL,,26-11-2026 23:11:44,                 , Demora:0000:00:37').addTo(map);
+			
+			var popup = L.popup();
+
+			function onMapClick(e) {
+				popup
+					.setLatLng(e.latlng)
+					.setContent("Usted cliqueo en el mapa la posicion " + e.latlng.toString())
+					.openOn(map);
+					Coordenada.innerHTML = e.latlng;
+			}
+
+			map.on('click', onMapClick);
+			
+ 		
+		
+
+			
+		</script>
+	</body>
+	
+</html>

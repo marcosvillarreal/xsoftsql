@@ -121,6 +121,7 @@ Marcos aclaró que "segundo plano" significa **sin ninguna ventana, salvo que ha
 - Las opciones del `.exe` salen de la memoria del proyecto EmailSender, no del código.
 - `frmelijosalida` se vio por encima. Hay dos: `FORMS\util` y `Desarrollo\forms`; no se verificó cuál se ejecuta.
 - No se revisó cómo se usa el email en `impcompvta*`.
+  - 23/11/2026: `impcompvta_reimp` (reimpresión en lote, "IMPRESION FACTURACION VENTA") **no tiene nada de email**. Filtra por fecha y letra (A/B/X), se tildan los comprobantes y `ciclaoperacion` imprime cada uno con `Objimpresor.inicioimpresora`, sin grabar nada (`actualizar` tiene todo comentado salvo `imprimir`). Como pasa por `reportfa`, debería dejar el PDF en `pathpdf` (no probado). Solo se encontró llamado desde `distribuidora\_command.prg`; el menú no se revisó.
 
 ## Posibles errores vistos en el envío manual
 No probados; no se corrigió ninguno.
