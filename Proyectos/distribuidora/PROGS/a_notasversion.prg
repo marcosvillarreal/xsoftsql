@@ -4,6 +4,11 @@ TEXT TO lcCmd TEXTMERGE NOSHOW
 -Comisiones de Objetivos, salida por excel.	
 -fORMATO DE tIENDA
 ---Notas de Version
+2.4.38
+	Fidelizados
+	Lista de PRecio
+	IVA Compra reporte- cortaba Totales
+	Patron de Carga, error v vieja, sino tenia ruta, no teia orden y se perdia
 2.4.37
 	Control de Combos regfacpub
 	Errores en combos regfacpub, regfacvta, regfacvtapesajes
