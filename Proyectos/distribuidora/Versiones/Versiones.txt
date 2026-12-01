@@ -565,7 +565,7 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 
 
 19/11/2026
-	Script Pesajes-Vacio
+	Script Pesajes-Vacio (sp_gms_pesaje_desimputar)
 	LNS-Todas
 	Muller
 	Juma
@@ -577,11 +577,28 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	
 20/11/2026
 	Ctacte
-		fechanac datetime null
+		
+		BEGIN TRANSACTION
+		GO
+		ALTER TABLE dbo.ctacte ADD
+			fechanac datetime NULL
+		GO
+		ALTER TABLE dbo.ctacte ADD CONSTRAINT
+			DF_ctacte_fechanac DEFAULT getdate() FOR fechanac
+		GO
+		ALTER TABLE dbo.ctacte SET (LOCK_ESCALATION = TABLE)
+		GO
+		COMMIT
+
 20/11/2026
 	Juma
 27/11/2026
 	Sur
+01/12/2026
+	Libreria
+	Quaglia
+	Muller
+	
 	
 
 
