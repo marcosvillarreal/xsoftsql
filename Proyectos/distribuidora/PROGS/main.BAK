@@ -91,6 +91,7 @@ If lldesarrollo
     _rutaformpasaje = lcdd+'forms\pasaje'
     _rutaformest = lcdd+'forms\est'
     _rutaformstok = lcdd+'forms\stock'
+    _rutaformliqla = lcdd+'forms\liqlactea'
     
     _rutaprogs_sur  =lcdd+'Progs\distribuidorasur'
     _rutaprogs_sureño  =lcdd+'Progs\elsureño'
@@ -104,7 +105,7 @@ If lldesarrollo
                ,&_rutaforcomi,&_rutaforcta,&_rutaforafip,&_rutaformv,&_rutaformcpr;
                ,&_rutaformart,&_rutaformpre,&_rutaformpat,&_rutaformconta,&_rutaprogs_sur;
                ,&_rutaformimp,&_rutaprogs_sureño,&_rutaformprueba, &_rutaformpm,&_rutaformpasaje;
-               ,&_rutaformest,&_rutaprogs_mull,&_rutaprogs_04,&_rutaformstok
+               ,&_rutaformest,&_rutaprogs_mull,&_rutaprogs_04,&_rutaformstok,&_rutaformliqla
                
  ELSE
  	SET CONSOLE OFF     
