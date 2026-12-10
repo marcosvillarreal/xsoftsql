@@ -1,0 +1,38 @@
+OK    conexion MSOLEDBSQL
+OK    T1 menu_leer :: 299/976969374
+OK    T1 filas leidas = 299 :: 299
+OK    T2 doacce leidos 230, sin leer 0, distintos 0
+OK    hijos 0115 antes :: 011505(3) 011510(4) 011515(5) 011520(6) 011522(7) 
+OK    T3 a continuacion de 011505 -> 011507 :: 011507 
+OK    T4a a continuacion de 011520 -> 011521 :: 011521 
+OK    T4b a continuacion de 011521 (sin hueco) -> 011522 :: 011522 
+OK    T4c el que era 011522 (id 7) paso a 011523 :: 011523 x_011523
+OK    hijos 0115 despues :: 011505(3) 011507(-1) 011510(4) 011515(5) 011520(6) 011521(-2) 011522(-3) 011523(7) 
+OK    T5 sub nodo dentro de 0115 -> maximo+5 :: 011528 
+OK    T5b hoja dentro de la carpeta nueva :: 01152805 
+OK    T6 sub nodo dentro de una hoja -> rechaza :: Los sub nodos solo se pueden agregar dentro de una carpeta
+OK    T7 separador en la raiz -> rechaza :: No se puede poner un separador en la raiz del menu
+OK    T8 separador despues de 011507 :: 011508
+OK    T9 modificar etiqueta y ocultar :: Abm de \<usuarios (mod) | EjecutaMenu('abmusuarios') | 10000
+OK    T10a borrar carpeta con hijos -> rechaza :: No se puede borrar: la carpeta tiene opciones adentro. Borre primero las opciones.
+OK    T10b borrar opcion nueva :: 011508
+OK    T10c borrar opcion existente id 5 (011516)
+OK    T11 parametro 2 sin el 1 -> rechaza :: Complete los parametros en orden (hay un parametro vacio antes del 2)
+OK    T11b comilla en formulario -> rechaza :: El nombre del formulario no puede tener comillas, comas ni espacios
+OK    T12 menu_guardar :: Menu grabado (13 comandos).Los usuarios lo ven al volver a entrar al sistema.
+OK    T12a filas en base = esperadas (304) :: 304
+OK    T12b ninguna fila sin sec_idprograma = 1 :: 0
+FALLA T12c nivel coherente con el codigo :: 3
+OK    T12d filas existentes grabadas igual que en pantalla (por id) :: 0
+OK    T12e nuevas grabadas (6) :: 0
+OK    T12f sin codigos repetidos
+OK    T12g toda opcion tiene su carpeta :: 0
+OK    T12h borrado id 5 limpio seguridad y favoritos :: seguridad total 488
+OK    T12i consulta de frmmenu devuelve opciones :: 282
+OK    T13 releer :: 304/-1521720247
+OK    T13b guardar sin cambios :: No hay cambios para grabar
+OK    T14 guardar con el menu cambiado por otro -> rechaza :: El menu cambio en la base mientras se editaba (otro usuario u otra ventana).Cierre y vuelva a abrir el editor; no se grabo nada.
+OK    T14b no grabo nada
+OK    T15 releer
+OK    T15 lote con error -> .F. :: No se grabo el menu (se deshizo todo).Código de excepción OLE IDispatch 0 de Microsoft OLE DB Driver for SQL Server: In
+OK    T15b deshizo el primer UPDATE

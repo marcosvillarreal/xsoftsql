@@ -1,0 +1,22 @@
+FUNCTION Grabar_log
+LPARAMETERS tc
+RETURN .T.
+
+FUNCTION VerErrorSQL
+LPARAMETERS tn
+RETURN ''
+
+FUNCTION ConeccionADO
+RETURN .F.
+
+DEFINE CLASS AvisarStub AS Custom
+	cultimo = ''
+	PROCEDURE usuario
+		LPARAMETERS tcMsg, tnTipo
+		this.cultimo = tcMsg
+		RETURN 6
+	ENDPROC
+	PROCEDURE proceso
+		LPARAMETERS tc1, tc2
+	ENDPROC
+ENDDEFINE
