@@ -24,9 +24,9 @@ go
 CREATE NONCLUSTERED INDEX IX_cuerfac_idmaopera_covering
 ON [dbo].[cuerfac] ([idmaopera])
 INCLUDE (
-    [idarticulo], [cantidad], [univenta], [unibulto], [kilos], 
-    [precosto], [precostosiva], [interno], [espromocion], 
-    [pesable], [boniciva], [bonisiva], [totalsiva], [idcabeza], [escambio]
+    [idarticulo], [cantidad], [univenta], [unibulto],  
+       [espromocion], 
+     [boniciva], [bonisiva], [totalsiva], [idcabeza]
 );
 
 ALTER INDEX [IX_cuerfac_idmaopera_covering] ON [dbo].[cuerfac] 

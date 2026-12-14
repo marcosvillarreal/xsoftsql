@@ -4,9 +4,10 @@ TEXT TO lcCmd TEXTMERGE NOSHOW
 -Comisiones de Objetivos, salida por excel.	
 -fORMATO DE tIENDA
 ---Notas de Version
+2.4.41
+	marca de agua
 2.4.40
 	ingreso de reparto
-	
 2.4.39
 	Balanceo de Asientos
 	Ajuste GMCabePedidos
