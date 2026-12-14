@@ -4,7 +4,7 @@ Pedido de un cliente: imprimir "Felices Fiestas" como marca de agua detrás del 
 (ejemplo: PDF de factura con la imagen centrada, renglones y totales por encima).
 
 **Estado (14/12/2026):** armado, probado aislado y **Objimpresor instalado** (con OK de Marcos, 14/12 15:44).
-- Listener nuevo: `clases\marcaagua_listener.prg`.
+- Listener nuevo: `PROGS\marcaagua_listener.prg` (única copia; la de `clases\` se borró el 14/12).
 - Formulario: `FORMS\util\paravario_facvta_v4` (copia de la `_v3`, compilada sin errores). La `_v3` no se tocó.
 - `Objimpresor` (`clases\localproyeto.vcx`): **instalado** con `instalar_objimpresor.prg`; compila sin errores, `methods` igual
   a `objimpresor_methods_nuevo.txt`. Respaldo de la versión anterior en `clases\respaldo_20261214_marcaagua\`.
@@ -30,14 +30,19 @@ Pedido de un cliente: imprimir "Felices Fiestas" como marca de agua detrás del 
 5. El tilde va en la copia de **`paravario_facvta_v3`** (la que abre el menú) → `paravario_facvta_v4`.
 
 ## Lo que se hizo
-### `clases\marcaagua_listener.prg` (clase `marcaagualistener AS ReportListener`)
+### `PROGS\marcaagua_listener.prg` (clase `marcaagualistener AS ReportListener`)
 - `BeforeReport` carga el PNG con GDI+ (`GdipLoadImageFromFile`); `AfterReport`/`Destroy` lo liberan.
 - `Render`: en el primer objeto de cada hoja (`PageNo` cambió) dibuja la imagen centrada y escalada a la hoja
   (`GetPageWidth/Height`, unidades 1/960") con `GdipDrawImageRectI` sobre `GDIPlusGraphics`, y después `DODEFAULT`.
   Así queda debajo de todo. Cualquier error al dibujar se ignora (nunca frena la impresión).
+- `AplanarImagen` (14/12, después de la prueba en Juma): al cargar, copia el PNG sobre blanco en un bitmap de 24 bits
+  sin alfa. **Motivo:** en la Brother HL-1210W (impresión directa) la marca no salía: el log mostró que el listener se creaba
+  (`regfacvta > comprobante_imprimir > inicioimpresora > reportfcae > salidareport`), cargaba el PNG y dibujaba con `ret=0`;
+  el driver descartaba la imagen con transparencia. Con el PNG aplanado salió bien (confirmado por Marcos 14/12).
+  Como se dibuja primero, el fondo blanco no tapa nada. El PDF (FoxyPreviewer) sigue usando el PNG con alfa.
 - **Hay que agregarlo al proyecto (`gestion.pjx`)** para que entre en el exe.
 
-### Objimpresor (preparado, NO instalado)
+### Objimpresor (instalado 14/12)
 - `cargarvariables`: `AddProperty` de `marcaaguaarchivo` y `marcaaguaactiva` (sin cambiar la estructura de la clase);
   lee `FACVTA_MARCAAGUA` y deja la ruta resuelta (`FULLPATH`) solo si el archivo existe.
 - `reportfa` / `reportfcae`: prenden `marcaaguaactiva` antes del ciclo de copias y la apagan después del `ENDTRY`.
@@ -64,8 +69,8 @@ Pedido de un cliente: imprimir "Felices Fiestas" como marca de agua detrás del 
 
 ## Falta
 1. ~~Instalar Objimpresor~~ hecho 14/12.
-2. Agregar `clases\marcaagua_listener.prg` a `gestion.pjx`; menú → `paravario_facvta_v4`.
-3. Probar con datos en una terminal real: factura A con CAE y QR (`FACVTA_CBRO_QR_J` de JUMA), NC, remito, presupuesto;
+2. Agregar `PROGS\marcaagua_listener.prg` a `gestion.pjx`; menú → `paravario_facvta_v4`.
+3. ~~Impresión directa en Brother y PDF de factura FE de Juma (desde el IDE)~~ OK 14/12. Falta probar: factura A con CAE y QR (`FACVTA_CBRO_QR_J` de JUMA), NC, remito, presupuesto;
    impresora, vista previa y PDF/mail. Mirar que el QR siga saliendo en el PDF por `OBJECT TYPE 10`.
 4. Copiar `marcaagua.png` a la carpeta del sistema del cliente (o cargar la ruta en el parámetro).
 5. Si la hoja no es A4/carta (p. ej. media hoja), en el PDF la imagen se estira a la hoja (Foxy no mantiene proporción);
