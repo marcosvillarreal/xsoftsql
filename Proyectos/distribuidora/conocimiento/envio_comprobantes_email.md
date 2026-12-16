@@ -129,3 +129,61 @@ No probados; no se corrigió ninguno.
 2. `regfacvta` pasa `thisform.formulario` donde `imprimir` espera el tipo de impresora.
 3. En `reportfa`, con salida por PDF `copiastkt` queda en 1, pero el bucle le vuelve a sumar `CsrPlanPago.copias`. Si el plan tiene copias, el último PDF, que es el que se adjunta, saldría DUPLICADO.
 4. `leyendaduplicado` solo se define en la opción de impresora de `regfacvta`, así que el PDF usa el último valor.
+
+
+## PDF automático después de grabar (16/12/2026, DISEÑO REEMPLAZADO, ver "Programa aparte")
+**Pedido de Marcos:** el 90% de los comprobantes se imprime por `impcompvtacae` e `impcompvta`. El PDF se guarda solo, si está activo, **después de grabar**. Las distribuidoras verán si grabado + CAE + PDF es lento; si lo es, se generan en lote.
+
+Leído en el código (sin probar):
+- **Ya se genera un PDF al imprimir, sin mirar si está activo:** `reportfcae` y `reportfa` llaman a `salidapdf` en la primera copia. Los dos formularios pasan por ahí.
+- **Ninguno de los dos lee `FACVTA_PDF`.** `impcompvtacae` lee solo `PATHFACPDF`+terminal; `impcompvta` no lee ninguna ruta y usa `c:\comprobantespdf\`.
+- **`impcompvtacae`:** CAE, graba, commit y recién después imprime. Con CAEA imprime antes de grabar, dentro de la transacción. Sin el tilde "Imprimir comprobantes" no hay PDF (y en empresa 13 o autoservicio se destilda solo para CF).
+- **`impcompvta`:** imprime y genera el PDF **antes** de grabar, dentro de la transacción. `reportfa` devuelve el resultado de `salidapdf`: si falla el PDF, se deshace el grabado de un comprobante que ya salió en papel, y se corta el lote. No hay PDF con "No impresión", sin impresora definida o con formulario 3 (@say).
+- **Vista preliminar:** también genera el PDF y lo abre.
+- `impcompvta` ya tiene `Oregfacvta1` (el núcleo); `impcompvtacae` no. Los dos tienen `Objimpresor`.
+- 03/12/2026: el envío manual por correo de `regfacvta` ya usa `comprobante_imprimir(id, 2)`.
+
+Propuesta: sacar el PDF de adentro de la impresión y generarlo después del commit con `comprobante_imprimir(idmaopera, 2)`, si `FACVTA_PDF` está activo. Un error de PDF no deshace el grabado ni corta el lote. El mismo método sirve después para el proceso en lote. Sin confirmar.
+
+**Decisiones de Marcos (16/12/2026):**
+- Si `FACVTA_PDF` no está activo, no se graba ningún PDF.
+- Vista preliminar en `impcompvtacae` e `impcompvta`: se deja a la vista pero bloqueada; si alguien reclama, se sabrá para qué la usan. `impcompvta_reimp` no se toca.
+- Carpeta con varias terminales: ABIERTO. Propuesto: cada terminal genera en su carpeta local y copia a una carpeta compartida (ruta de red en `FACVTA_PDF`); si la red falla, queda en la local y se reintenta.
+
+## Programa aparte que genera los PDF (16/12/2026, PROTOTIPO EN PRUEBA)
+Marcos cambió el rumbo: `impcompvtacae` e `impcompvta` NO se tocan (no habrá copias `_v1`). Un programa junto a GmEmail lee los `idmaopera` y genera los PDF con `oregfacvta.comprobante_imprimir(idmaopera, 2)`.
+- **Python (`xsoftai\Proyectos\GmEmail\generador\generador_pdf.py`, hecho el 16/12/2026, sin instalar; detalle en el `mimemoria.md` de GmEmail):** busca comprobantes sin PDF, lleva el estado, reintenta, corta por tiempo, deja el `.json` para GmEmail y mira `FACVTA_PDF`.
+- **`generarpdf.exe` (VFP, en esta carpeta):** solo genera. Va dentro de cada proyecto porque al copiar distribuidora a León/comercial se cambia la clase local y listo (decisión de Marcos).
+
+**Archivos:** `PROGS_PDF\main_pdf.prg`, `config.fpw`, `compilar.prg`. Compilar: `vfp9.exe -t "J:\XsoftSQL\Proyectos\distribuidora\PROGS_PDF\compilar.prg"` (si busca archivos de fiscal: "Pasar por alto todos"). Deja `generarpdf.exe` y `PROGS_PDF\compilar.log`.
+
+**Uso:** `generarpdf.exe pedido.json resultado.json`. Se conecta con el `CFCONFIG.INI` de la carpeta del exe, sin login ni ventanas.
+- Pedido: `{"carpeta":"C:\\pdf\\","ids":[110000209179]}`
+- Resultado: `{"terminado","base","en_curso","mensaje","items":[{"idmaopera","ok","pdf","segundos","mensaje"}]}`. Se reescribe después de cada comprobante; si se cuelga, `en_curso` dice en cuál.
+- Logo: `empresa.logofac` (NULL = `logofac.jpg`), igual que el arranque normal. Se pasa con ruta completa: sin ella FoxyPreviewer da "La ruta o el nombre de archivo no es válido".
+- `reportfa_cab` de `Objimpresor` usa `cLeyendaDto` sin inicializarla cuando no hay descuento (`reportfcae_cab` sí la inicializa). El exe la define afuera; en el vcx no se tocó.
+
+**Probado (base `juma` local de marcos-hp):** PDF de presupuesto, factura A y B con CAE y QR, NC A, ND A, devolución y remito R. Los totales coinciden con `cabefac`. Maopera, cabefac y numeración iguales antes y después. 4 a 38 s por comprobante, con la PC al 85-100% de CPU: no sirve como medida.
+- **Terminal:** define el diseño. `PATHREPORT`+terminal es la carpeta de los `.frx`; vacío = no los encuentra ("El archivo no existe"). En esta base solo la 14 la tiene (`C:\GMSOLUTIONS\JUMA`); la 15 (PC de Marcos) y la 1 no. El pedido acepta `"terminal":14` (sin esto, la de la PC) y `"prueba":true` (corre `idejercicio.prg`, para probar como a mano).
+- **EXACT (corregido 16/12):** `setup.prg` deja `SET EXACT ON`; así `generarcaehojas` no cuenta las hojas y sale "CONTINUA EN HOJA 2" sin total. El exe pone OFF en cada comprobante y da error si la última hoja no es la del total.
+- **Líneas en 0:** si `prefijonro.cantlinea` es 0, el exe usa 33.
+
+**Visto, ajeno al exe:** en `facvta_cbro_qr_j.frx` de Juma salen vacías las columnas de precio y total por renglón. Pasa igual en un PDF sacado del sistema el 14/12 (`FACVTA A000300059818`). Causa probable, sin probar: `reportfcae_cue` pasó de `LTRIM(STR())` a `TRANSFORM(x,"9,999,999,999.99")`, que deja espacios adelante y el campo del FRX es angosto. Arreglo posible: `ALLTRIM()` en `cPrecioUni`, `cPrecioFin` y `cTotal`.
+
+- **`facvta_presu_j.frx` (PRESUPUESTO VTA) muestra un total falso:** suma `VAL(CsrImpCue.total)` y la coma de miles corta el número (3,704,396.85 sale 3.00, en `110000188134`). Misma raíz que los precios: los importes pasaron a `TRANSFORM` con comas. El exe no lo puede detectar. Arreglo posible en el FRX: `VAL(CHRTRAN(CsrImpCue.total,", ",""))`. Sin tocar.
+
+**Estado al 16/12/2026, 12:20 (exe recompilado con los cambios de Marcos):**
+- `facvta_presu_j.frx` corregido por Marcos en `C:\GMSOLUTIONS\JUMA` (fuera de git): falta copiarlo a Juma. `110000188134` ya da 3,704,396.85.
+- Barra de progreso: oculta con `.lQuietMode = .T.` en `Objimpresor.salidapdf` (solo aparece con marca de agua).
+- **PENDIENTE, precios en blanco en facturas/NC/ND con CAE (`facvta_cbro_qr_j.frx`):** causa comprobada con una copia del reporte: `TRANSFORM` deja espacios adelante. Con `ALLTRIM(TRANSFORM(...))` en `cPrecioUni`, `cPrecioFin` y `cTotal` de `reportfcae_cue` (están dos veces) se ven. Desde 1.000.000 el unitario se corta por el ancho del campo; el total entra.
+- **Desde Fox:** `DO ...\PROGS_PDF\main_pdf.prg` (usa `PROGS_PDF\prueba\pedido.json`) o `WITH <idmaopera>[,<terminal>]`. Probado por Marcos.
+
+**Estado al 16/12/2026, 12:46 (exe recompilado de nuevo):**
+- Corregido en `main_pdf.prg`: `reportfcae_cab` vacia `PathReport` y `CargarVariables` lo define una sola vez, asi que un presupuesto despues de una factura con CAE daba "El archivo no existe". Se llama `CargarVariables` en `preparar` y se repone la ruta en cada `generar`. Probado: 5 de 5 en un mismo pedido.
+- Pedidos listos en `PROGS_PDF\prueba`: `pedido_factura.json`, `pedido_presupuesto.json`, `pedido_clase_x.json`, `pedido_todos.json`.
+- Marcos eligio ensanchar los campos de los `.frx` en vez de poner `ALLTRIM`. Tahoma 8 con la mascara 9,999,999,999.99 ocupa 2,19 cm.
+
+**Falta:** medir en una PC sin carga y en la del cliente; instalar el generador en Kleja. Remitos (clases 1 y 8) no salen (Marcos, 16/12/2026). El formulario 3 está en desuso (Marcos, 16/12/2026).
+**Cuidado al compilar:** una compilación reescribió `Desarrollo\Clases\_ui.vcx` (solo `RESERVED1`); se restauró desde git. Revisar `git status` después de compilar.
+
+**Qué debe hacer el ERP (versión final, 16/12/2026):** `E:\GitHub\xsoftai\Proyectos\GmEmail\erp\QUE_DEBE_HACER_EL_ERP.md`. Solo insertar en `gmemail_cola` después del COMMIT.
