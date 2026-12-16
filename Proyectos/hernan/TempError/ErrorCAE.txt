@@ -218,3 +218,149 @@ SoapFault: ns1:cms.cert.expired: Certificado expirado
 14-09-2026 09:38:06 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionSolicitando TACodigo error afip:*****Numero de Error: 1429Linea de codigo de error: ta = WSAA.LoginCMS(cms)Procedimiento: sw_wsaa_iniciarError VFP: El certificado de ARCA, caducoDebe comunicarse para crear uno nuevoExepción: ns1:cms.cert.expired: Certificado expiradoTraceback: 
 14-09-2026 09:41:57 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionSolicitando TACodigo error afip:*****Numero de Error: 1429Linea de codigo de error: ta = WSAA.LoginCMS(cms)Procedimiento: sw_wsaa_iniciarError VFP: El certificado de ARCA, caducoDebe comunicarse para crear uno nuevoExepción: ns1:cms.cert.expired: Certificado expiradoTraceback: 
 14-09-2026 09:43:58 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionSolicitando TATA Almacenado wsfe_23228453269WSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,0)11000: Campo PtoVta, no es un punto de venta valido, los valores posibles son entre 1 y 99998
+15-12-2026 10:35:05 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionSolicitando TATA Almacenado wsfe_23228453269WSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,0)11000: Campo PtoVta, no es un punto de venta valido, los valores posibles son entre 1 y 99998
+15-12-2026 10:39:41 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,20)Consultamos la fecha del ultimo comprobanteWSFE.CompConsultar(6,20,368251)Fecha Ulti: 15-12-2026Codigo error afip:*****Numero de Error: 1429Linea de codigo de error: cCAESolicitar = WSFE.CAESolicitar()Procedimiento: lote_procesoError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsfev1.py", line 368, in CAESolicitar
+  File "pysimplesoap\client.py", line 159, in <lambda>
+  File "pysimplesoap\client.py", line 354, in wsdl_call
+  File "pysimplesoap\client.py", line 234, in call
+pysimplesoap.client.SoapFault: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Numb.Exepción: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()Traceback: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()
+15-12-2026 10:40:42 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,20)Consultamos la fecha del ultimo comprobanteWSFE.CompConsultar(6,20,368251)Fecha Ulti: 15-12-2026Codigo error afip:*****Numero de Error: 1429Linea de codigo de error: cCAESolicitar = WSFE.CAESolicitar()Procedimiento: lote_procesoError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsfev1.py", line 368, in CAESolicitar
+  File "pysimplesoap\client.py", line 159, in <lambda>
+  File "pysimplesoap\client.py", line 354, in wsdl_call
+  File "pysimplesoap\client.py", line 234, in call
+pysimplesoap.client.SoapFault: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Numb.Exepción: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()Traceback: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()
+15-12-2026 10:44:05 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,20)Consultamos la fecha del ultimo comprobanteWSFE.CompConsultar(6,20,368251)Fecha Ulti: 15-12-2026Codigo error afip:*****Numero de Error: 1429Linea de codigo de error: cCAESolicitar = WSFE.CAESolicitar()Procedimiento: lote_procesoError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsfev1.py", line 368, in CAESolicitar
+  File "pysimplesoap\client.py", line 159, in <lambda>
+  File "pysimplesoap\client.py", line 354, in wsdl_call
+  File "pysimplesoap\client.py", line 234, in call
+pysimplesoap.client.SoapFault: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Numb.Exepción: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()Traceback: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()
+15-12-2026 10:45:48 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,20)Consultamos la fecha del ultimo comprobanteWSFE.CompConsultar(6,20,368251)Fecha Ulti: 15-12-2026Codigo error afip:*****Numero de Error: 1429Linea de codigo de error: cCAESolicitar = WSFE.CAESolicitar()Procedimiento: lote_procesoError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsfev1.py", line 368, in CAESolicitar
+  File "pysimplesoap\client.py", line 159, in <lambda>
+  File "pysimplesoap\client.py", line 354, in wsdl_call
+  File "pysimplesoap\client.py", line 234, in call
+pysimplesoap.client.SoapFault: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Numb.Exepción: soap:Client: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()Traceback: System.Web.Services.Protocols.SoapException: Server was unable to read request. ---> System.InvalidOperationException: There is an error in XML document (5, 1213). ---> System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt64(String value, NumberStyles options, NumberFormatInfo numfmt)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read13_FECAEDetRequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read14_FECAERequest(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReader1.Read64_FECAESolicitar()
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   --- End of inner exception stack trace ---
+   at System.Web.Services.Protocols.SoapServerProtocol.ReadParameters()
+   at System.Web.Services.Protocols.WebServiceHandler.CoreProcessRequest()
+15-12-2026 11:02:32 AM , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSFE Version 3.28b WSFE InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSFEConexion Exitosaappserver status OKdbserver status OKauthserver status OKWSFE.CompUltimoAutorizado(6,0)11000: Campo PtoVta, no es un punto de venta valido, los valores posibles son entre 1 y 99998
