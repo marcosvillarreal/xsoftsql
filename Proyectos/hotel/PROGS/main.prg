@@ -229,7 +229,7 @@ IF TYPE('goApp')='O'
 		ENDIF          
 	ENDIF 
 	
-	goapp.version = "01.00.23"
+	goapp.version = "01.00.24"
 	goapp.gmsoft = "hotel"
 	
 	PUBLIC  gcicono
