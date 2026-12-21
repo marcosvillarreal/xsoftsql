@@ -4,6 +4,8 @@ TEXT TO lcCmd TEXTMERGE NOSHOW
 -Comisiones de Objetivos, salida por excel.	
 -fORMATO DE tIENDA
 ---Notas de Version
+2.4.42
+	manejo de errores regstock, regstockpub y regfacpub
 2.4.41
 	marca de agua
 	envio en lote email

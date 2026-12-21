@@ -6,6 +6,7 @@ TEXT TO lcCmd TEXTMERGE NOSHOW
 ---Notas de Version
 2.4.41
 	marca de agua
+	envio en lote email
 2.4.40
 	ingreso de reparto
 2.4.39
