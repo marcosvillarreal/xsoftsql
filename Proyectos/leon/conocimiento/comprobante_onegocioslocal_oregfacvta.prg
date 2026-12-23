@@ -1,13 +1,26 @@
 * Nucleo de impresion de comprobantes - LEON
 * Donde va: Proyectos\leon\clases\onegocioslocal.vcx, clase oregfacvta
-* 16/12/2026. Primero tiene que estar la base (Desarrollo\conocimiento\comprobante_onegocio_oregfacvta.prg en onegocio.vcx).
+* 16/12/2026; corregido 23/12/2026 para que sirva tambien en impcompvta (remitos y presupuestos, sin CAE).
+* Primero tiene que estar la base (Desarrollo\conocimiento\comprobante_onegocio_oregfacvta.prg en onegocio.vcx).
 *
 * En la clase de Leon se escriben SOLO estos dos metodos (ya aparecen heredados): reemplazan a los de la base, sin DODEFAULT().
 * Los otros cinco y las seis propiedades se heredan.
 *
-* Uso en impcompvtacae / impcompvta_reimp (agregar el objeto oregfacvta al formulario, despues de agregaobjeto):
+* FORMULARIOS impcompvta, impcompvtacae e impcompvta_reimp:
+*   agregar el objeto oregfacvta (de onegocioslocal) con nombre oregfacvta1, despues de agregaobjeto.
+*   En impcompvta no hace falta agregar oFacCAE: los X y R no llevan CAE ni QR.
+*
 *   thisform.oregfacvta1.comprobante_imprimir(idmaopera,2)   -> solo PDF; la ruta queda en oregfacvta1.comprobanteruta
 *   thisform.oregfacvta1.comprobante_imprimir(idmaopera)     -> reimprime en la impresora del prefijo
+*
+* COLA (gmemail_cola) EN impcompvta.actualizar: con la base de Leon ya preparada (sp_gm_gmemail_encolar).
+*   1) al principio del metodo, despues de  llok = .t.
+*        LOCAL lnIdCola,loNegCola
+*        lnIdCola = CsrAuxCabefac.idmaopera
+*   2) justo despues de END TRANSACTION (rama del commit, ya con numero):
+*        loNegCola = .GetRefObjneg('thisform.Odatamaopera')
+*        .oregfacvta1.gmemail_cola(lnIdCola,@loNegCola,'')
+*        loNegCola = null
 
 PROCEDURE comprobante_cargar		&& Nucleo de impresion: arma los cursores que usa Objimpresor para un idmaopera, sin tocar la pantalla
 	* 16/12/2026. LEON. Reemplaza al de onegocio: arma los cursores igual que impcompvtacae.selectoperacion_sql
@@ -256,8 +269,11 @@ PROCEDURE comprobante_cargar		&& Nucleo de impresion: arma los cursores que usa 
 		,nomrete2 WITH "IBTO2",retencion2 WITH lnPB2,tasarete2 WITH lnTasaPB2;
 		,nomrete3 WITH "NO CATEGO",retencion3 WITH lnPN;
 		,nomrete4 WITH "PIVA"+TRANSFORM(lnTasaPI3,"99.99"),retencion4 WITH lnPI3,tasarete4 WITH lnTasaPI3;
-		,nomrete5 WITH "PIVA"+TRANSFORM(lnTasaPI1,"99.99"),retencion5 WITH lnPI1,tasarete5 WITH lnTasaPI1;
-		,PerceIVA5329 WITH lnPI3+lnPI1 IN CsrAuxCabefac
+		,nomrete5 WITH "PIVA"+TRANSFORM(lnTasaPI1,"99.99"),retencion5 WITH lnPI1,tasarete5 WITH lnTasaPI1 IN CsrAuxCabefac
+	* el cursor de impcompvta no tiene esta columna
+	IF TYPE('CsrAuxCabefac.PerceIVA5329')='N'
+		REPLACE PerceIVA5329 WITH lnPI3+lnPI1 IN CsrAuxCabefac
+	ENDIF
 	IF LEFT(CsrAuxMaopera.clasecomp,1)$"X0H"
 		* sin renglones en tablaimp: vale el total grabado
 		REPLACE total WITH NVL(CsrNucCabefac.total,0) IN CsrAuxCabefac
@@ -304,15 +320,17 @@ PROCEDURE comprobante_imprimir		&& Nucleo de impresion: reimprime un idmaopera g
 	*   - la cabecera (CabeImpresion) es la de la sucursal del comprobante, no la de la terminal.
 	*   - PDF: una sola hoja ORIGINAL aunque el plan de pago tenga copias.
 	*   - PDF: A, B, C y U sin numero o sin CAE no salen.
+	*   - oFacCAE (codigo de barras y QR) solo hace falta en letras A, B, M y E: impcompvta no lo tiene y
+	*     ahi salen igual los X y R.
 	LPARAMETERS tnIdmaopera,tnSalida,tcImpresora,tnTipoImpresora,tnVistaPrevia
 	LOCAL lok,cOrigen,lcCmd,lcSelect,loGuardo,lnIdPrefijo,lcImpresora,lnTipoImpresora,lnIdComproba,lcMotivo
-	LOCAL lnCopiasPlan,llCabeImp,lcTipoCbte
+	LOCAL lnCopiasPlan,llCabeImp,lcTipoCbte,llFacCae,lcVacio
 
 	this.comprobanteruta = ""
 	lcSelect = ALIAS()
 	tnSalida = IIF(VARTYPE(tnSalida)='N' AND tnSalida=2,2,1)
 	tnVistaPrevia = IIF(VARTYPE(tnVistaPrevia)='N' AND tnSalida=1,tnVistaPrevia,0)
-	IF TYPE('thisform.Objimpresor')#'O' OR TYPE('thisform.oFacCAE')#'O'
+	IF TYPE('thisform.Objimpresor')#'O'
 		this.comprobante_restaurar(.null.)
 		RETURN .f.
 	ENDIF
@@ -341,6 +359,17 @@ PROCEDURE comprobante_imprimir		&& Nucleo de impresion: reimprime un idmaopera g
 			RETURN .f.
 		ENDIF
 		lnIdComproba = CsrAuxMaopera.idcomproba
+	ENDIF
+
+	* reportf arma el QR con thisform.oFacCAE en las letras A, B, M y E: sin ese objeto no se pueden imprimir
+	llFacCae = TYPE('thisform.oFacCAE')='O'
+	IF NOT llFacCae AND (thisform.lcletra$'ABME' OR CsrComprobante.clase$'0')
+		oavisar.usuario('Falta el objeto oFacCAE en el formulario para imprimir la letra '+thisform.lcletra,0)
+		this.comprobante_restaurar(loGuardo)
+		IF NOT EMPTY(lcSelect) AND USED(lcSelect)
+			SELECT (lcSelect)
+		ENDIF
+		RETURN .f.
 	ENDIF
 
 	* sin numero o sin CAE no hay comprobante para mandarle al cliente
@@ -454,8 +483,10 @@ PROCEDURE comprobante_imprimir		&& Nucleo de impresion: reimprime un idmaopera g
 
 	* codigo de barras del CAE (igual que impcompvtacae.imprimir)
 	cOrigen = "F"
-	thisform.oFacCAE.p_orden = CsrAuxCabefac.idmaopera
-	IF NOT EMPTY(NVL(CsrAuxCabefac.cae,''))
+	IF llFacCae
+		thisform.oFacCAE.p_orden = CsrAuxCabefac.idmaopera
+	ENDIF
+	IF llFacCae AND NOT EMPTY(NVL(CsrAuxCabefac.cae,''))
 		cOrigen    = "FE"
 		lcTipoCbte = PADL(ALLTRIM(TRANSFORM(NVL(CsrAuxCabefac.TipoCbte,'00'))),2,'0')
 		thisform.oFacCAE.p_codbarra = LEFT(CsrAuxCabefac.cae,14)+lcTipoCbte+strzero(thisform.talonario,4)+DTOS(NVL(CsrAuxCabefac.vtocae,CTOD('01-01-1900')))
@@ -464,6 +495,17 @@ PROCEDURE comprobante_imprimir		&& Nucleo de impresion: reimprime un idmaopera g
 			ObjReporter.numcae = thisform.oFacCAE.p_filecodbarra
 		ENDIF
 		REPLACE caecheck WITH thisform.oFacCAE.p_codbarra IN CsrAuxCabefac
+	ELSE
+		* remitos, presupuestos: el reporte dibuja siempre ObjReporter.fileqr y numcae, y ahi quedan los de la ultima
+		* factura impresa. Se pone una imagen en blanco (1 punto) para que no salga el QR de otro comprobante
+		IF TYPE('ObjReporter')='O'
+			lcVacio = ADDBS(SYS(2023))+'gm_sinqr.bmp'
+			IF NOT FILE(lcVacio)
+				=STRTOFILE(STRCONV('424D3A0000000000000036000000280000000100000001000000010018000000000004000000130B0000130B00000000000000000000FFFFFF00',16),lcVacio)
+			ENDIF
+			ObjReporter.fileqr = lcVacio
+			ObjReporter.numcae = lcVacio
+		ENDIF
 	ENDIF
 
 	SELECT CsrAuxCabefac
