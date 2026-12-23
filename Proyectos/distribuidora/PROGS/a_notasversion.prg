@@ -4,6 +4,9 @@ TEXT TO lcCmd TEXTMERGE NOSHOW
 -Comisiones de Objetivos, salida por excel.	
 -fORMATO DE tIENDA
 ---Notas de Version
+2.4.43
+	abmproducto_fab
+	bonicatectacte en facturadores
 2.4.42
 	manejo de errores regstock, regstockpub y regfacpub
 2.4.41
