@@ -2075,3 +2075,233 @@ STRING lpszDriver, STRING lpszAttributes
 		ENDIF 
 	ENDIF 		
 ENDFUNC 
+
+*===============================================================
+* GMUSO - Registro de uso de listados (25/12/2026)
+* Junta en memoria las consultas de cada listado y las manda al
+* SP sp_gm_uso_grabar por una conexion aparte.
+* Nunca muestra mensajes ni corta el listado. Si el SP avisa que
+* esta apagado, o algo falla, no vuelve a llamar hasta reiniciar.
+* Uso:
+*   GMUso_Query(alias, consulta, segundosinicio, lok)  despues de cada consulta
+*   GMUso_Grabar(thisform, lok)                        en informe.antesinforme
+*   GMUso_Limpiar()                                    si el listado no sigue
+*===============================================================
+FUNCTION GMUso_Objeto
+LOCAL loUso
+loUso = .NULL.
+TRY
+	IF TYPE('_SCREEN.GMUso.apagado') # 'L'
+		loUso = CREATEOBJECT('Empty')
+		ADDPROPERTY(loUso,'apagado',.F.)
+		ADDPROPERTY(loUso,'consulta','')
+		ADDPROPERTY(loUso,'cantidad',0)
+		ADDPROPERTY(loUso,'segundos',0)
+		ADDPROPERTY(loUso,'ultform','')
+		ADDPROPERTY(loUso,'ulttitulos','')
+		_SCREEN.AddProperty('GMUso',loUso)
+	ENDIF
+	loUso = _SCREEN.GMUso
+CATCH
+	loUso = .NULL.
+ENDTRY
+RETURN loUso
+ENDFUNC
+
+FUNCTION GMUso_Limpiar
+LOCAL loUso
+loUso = GMUso_Objeto()
+IF VARTYPE(loUso) = 'O'
+	loUso.consulta = ''
+	loUso.cantidad = 0
+	loUso.segundos = 0
+ENDIF
+RETURN .T.
+ENDFUNC
+
+*-- Devuelve un dato como texto. Si no existe, vacio.
+FUNCTION GMUso_Texto
+LPARAMETERS tcExpresion
+LOCAL lcRet, luValor
+lcRet = ''
+TRY
+	luValor = EVALUATE(tcExpresion)
+	DO CASE
+	CASE VARTYPE(luValor) = 'C'
+		lcRet = ALLTRIM(luValor)
+	CASE VARTYPE(luValor) = 'N'
+		lcRet = ALLTRIM(STR(luValor))
+	ENDCASE
+CATCH
+	lcRet = ''
+ENDTRY
+RETURN lcRet
+ENDFUNC
+
+*-- Junta una consulta. Solo las que se hacen dentro de crearinforme.
+FUNCTION GMUso_Query
+LPARAMETERS tcAlias, tcConsulta, tnInicio, tlOk
+LOCAL loUso, lnNivel, llListado, lnSeg
+loUso = GMUso_Objeto()
+IF VARTYPE(loUso) # 'O'
+	RETURN .T.
+ENDIF
+IF loUso.apagado
+	RETURN .T.
+ENDIF
+TRY
+	llListado = .F.
+	FOR lnNivel = 1 TO PROGRAM(-1)
+		IF '.CREARINFORME' $ UPPER(PROGRAM(lnNivel))
+			llListado = .T.
+			EXIT
+		ENDIF
+	ENDFOR
+	IF llListado
+		lnSeg = SECONDS() - tnInicio
+		IF lnSeg < 0
+			lnSeg = lnSeg + 86400	&& paso la medianoche
+		ENDIF
+		loUso.cantidad = loUso.cantidad + 1
+		loUso.segundos = loUso.segundos + lnSeg
+		*-- Los listados que consultan dentro de un bucle: se cuentan todas, se guardan 60
+		IF loUso.cantidad <= 60
+			loUso.consulta = loUso.consulta ;
+				+ '-- ' + ALLTRIM(STR(loUso.cantidad)) + ' | ' + TRANSFORM(tcAlias) ;
+				+ ' | ' + TIME() + ' | ' + STRTRAN(ALLTRIM(STR(lnSeg,12,3)),',','.') + ' s' ;
+				+ IIF(tlOk,'',' | ERROR') + CHR(13) + CHR(10) ;
+				+ ALLTRIM(tcConsulta) + CHR(13) + CHR(10)
+		ENDIF
+	ENDIF
+CATCH
+	loUso.apagado = .T.
+ENDTRY
+RETURN .T.
+ENDFUNC
+
+*-- Manda el listado al SP. No cambia el area de trabajo.
+FUNCTION GMUso_Grabar
+LPARAMETERS toForm, tlConDatos
+LOCAL loUso, loCon, loCmd, loErr, lnNivel, lcProg, lcAccion, lcTitulo, lcTitulos, lcArchivo, lcFormato, lnActivo
+loUso = GMUso_Objeto()
+IF VARTYPE(loUso) # 'O'
+	RETURN .T.
+ENDIF
+IF loUso.apagado
+	RETURN .T.
+ENDIF
+
+loCon = .NULL.
+loCmd = .NULL.
+TRY
+	IF TYPE('LcDataSourceType') = 'C' AND INLIST(LcDataSourceType,'ADO','ODBC')
+
+		*-- Boton que se apreto: IMPRESORA, PDF, EXCEL, PIVOT, EMAIL...
+		lcAccion = ''
+		FOR lnNivel = PROGRAM(-1) TO 1 STEP -1
+			lcProg = UPPER(PROGRAM(lnNivel))
+			IF RIGHT(lcProg,6) == '.CLICK'
+				lcProg = LEFT(lcProg,LEN(lcProg)-6)
+				lcAccion = SUBSTR(lcProg,RAT('.',lcProg)+1)
+				EXIT
+			ENDIF
+		ENDFOR
+
+		lcTitulo = ALLTRIM(toForm.Caption)
+		IF EMPTY(lcTitulo) AND TYPE('toForm.lbltituloform.Caption') = 'C'
+			lcTitulo = ALLTRIM(toForm.lbltituloform.Caption)
+		ENDIF
+		lcArchivo = JUSTSTEM(TRANSFORM(SYS(1271,toForm)))
+		lcFormato = ''
+		IF TYPE('toForm.cRutaInforme') = 'C'
+			lcFormato = ALLTRIM(toForm.cRutaInforme)
+		ENDIF
+
+		*-- ObjReporter es publico y puede conservar los titulos del listado anterior
+		lcTitulos = GMUso_Texto('ObjReporter.titulo1') + ' | ' + GMUso_Texto('ObjReporter.titulo2') ;
+			+ ' | ' + GMUso_Texto('ObjReporter.titulo3') + ' | ' + GMUso_Texto('ObjReporter.titulo4')
+		IF lcTitulos == loUso.ulttitulos AND NOT (lcArchivo == loUso.ultform)
+			lcTitulos = ''
+		ELSE
+			loUso.ulttitulos = lcTitulos
+			loUso.ultform = lcArchivo
+		ENDIF
+
+		loCon = CREATEOBJECT('ADODB.Connection')
+		loCon.ConnectionString = LcConectionString
+		loCon.ConnectionTimeout = 3
+		loCon.CommandTimeout = 3
+		loCon.Open()
+
+		loCmd = CREATEOBJECT('ADODB.Command')
+		loCmd.ActiveConnection = loCon
+		loCmd.CommandType = 4		&& adCmdStoredProc
+		loCmd.CommandTimeout = 3
+		loCmd.CommandText = 'dbo.sp_gm_uso_grabar'
+
+		*-- El orden tiene que ser el mismo que en el SP
+		GMUso_Param(loCmd,'@sistema',GMUso_Texto('goapp.gmsoft'),30)
+		GMUso_Param(loCmd,'@idusuario',VAL(GMUso_Texto('goapp.idusuario')))
+		GMUso_Param(loCmd,'@usuario',GMUso_Texto('goapp.nombreusuario'),60)
+		GMUso_Param(loCmd,'@terminal',VAL(GMUso_Texto('goapp.terminal')))
+		GMUso_Param(loCmd,'@nombreterminal',GMUso_Texto('goapp.nombreterminal'),60)
+		GMUso_Param(loCmd,'@sucursal',VAL(GMUso_Texto('goapp.sucursal')))
+		GMUso_Param(loCmd,'@archivo',lcArchivo,60)
+		GMUso_Param(loCmd,'@formulario',ALLTRIM(toForm.Name),60)
+		GMUso_Param(loCmd,'@titulo',lcTitulo,150)
+		GMUso_Param(loCmd,'@accion',lcAccion,30)
+		GMUso_Param(loCmd,'@condatos',IIF(tlConDatos,1,0))
+		GMUso_Param(loCmd,'@consultas',loUso.cantidad)
+		GMUso_Param(loCmd,'@segundos',loUso.segundos)
+		GMUso_Param(loCmd,'@formato',lcFormato,250)
+		GMUso_Param(loCmd,'@titulos',lcTitulos,500)
+		GMUso_Param(loCmd,'@consulta',loUso.consulta,0)
+		loCmd.Parameters.Append(loCmd.CreateParameter('@activo',3,2))	&& adInteger, salida
+
+		loCmd.Execute()
+
+		lnActivo = loCmd.Parameters('@activo').Value
+		IF VARTYPE(lnActivo) # 'N' OR lnActivo # 1
+			loUso.apagado = .T.
+		ENDIF
+	ELSE
+		loUso.apagado = .T.
+	ENDIF
+CATCH TO loErr
+	loUso.apagado = .T.
+	TRY
+		Grabar_log('GMUso apagado hasta reiniciar: ' + loErr.Message)
+	CATCH
+	ENDTRY
+ENDTRY
+
+TRY
+	loCmd = .NULL.
+	IF VARTYPE(loCon) = 'O'
+		IF loCon.State # 0
+			loCon.Close()
+		ENDIF
+	ENDIF
+CATCH
+ENDTRY
+loCon = .NULL.
+GMUso_Limpiar()
+RETURN .T.
+ENDFUNC
+
+*-- Agrega un parametro. Texto: tnLargo = maximo, 0 = varchar(max). Numero: sin tnLargo.
+FUNCTION GMUso_Param
+LPARAMETERS toCmd, tcNombre, tuValor, tnLargo
+LOCAL lcValor
+IF VARTYPE(tuValor) = 'N'
+	toCmd.Parameters.Append(toCmd.CreateParameter(tcNombre,5,1,0,tuValor))	&& adDouble
+ELSE
+	IF tnLargo = 0
+		toCmd.Parameters.Append(toCmd.CreateParameter(tcNombre,201,1,MAX(LEN(tuValor),1),tuValor))	&& adLongVarChar
+	ELSE
+		lcValor = LEFT(tuValor,tnLargo)
+		toCmd.Parameters.Append(toCmd.CreateParameter(tcNombre,200,1,tnLargo,lcValor))	&& adVarChar
+	ENDIF
+ENDIF
+RETURN .T.
+ENDFUNC

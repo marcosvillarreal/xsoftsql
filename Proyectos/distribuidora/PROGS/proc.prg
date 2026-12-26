@@ -1470,6 +1470,9 @@ ENDWITH
 LOCAL lreturn
 lreturn = .f.
 
+LOCAL lnGMUsoIni
+lnGMUsoIni = SECONDS()	&& registro de uso (procdesarrollo.prg)
+
 IF !OCAlista.CursorFill()
 	
 	IF AERROR(laError) > 0 AND lbCartel 
@@ -1491,6 +1494,7 @@ ELSE
 	lreturn = .t.   
 ENDIF
     
+=GMUso_Query(lcaliasCursor,lccmdSelectCursor,lnGMUsoIni,lreturn)
 RETURN lreturn
 
 FUNCTION CrearCursorAdapterUpdate
