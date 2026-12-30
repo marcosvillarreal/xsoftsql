@@ -544,6 +544,9 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 28/12/2026
 	Lyris
 	LyrisCDP (verificado)
+30/12/2026
+	SSG
+	Fiori
 	
 		BEGIN TRANSACTION
 	GO
@@ -618,6 +621,9 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	LNS-Todas
 28/12/2026
 	Lyris
+30/12/2026
+	SSG
+	Fiori
 18/10/2026
 	Script producto-20261218.sql
 	
@@ -704,7 +710,7 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	LaBoutiqueDelPan
 	Kleja
 	Quaglia
-	LNS (central, Alsina, Las Heras, Donado, Casanova, 3 Sargentos, Villa Mitre, Saliquello; falta Alem)
+	LNS (central, Alsina, Las Heras, Donado, Casanova, 3 Sargentos, Villa Mitre, Saliquello; Alem 30/12/2026)
 	Lyris
 	LyrisCDP
 29/12/2026
@@ -723,3 +729,30 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	Urquiza
 	LaBoutiqueDelPan
 	LNS (central, Casanova)
+30/12/2026
+	SSG
+30/12/2026
+	fidelizados_cuerfac.sql (SCRIP_SQL, beneficios: cuerfac y cabefac, con n/d/an)
+
+	Juma (ya lo tenia)
+	Tapia
+	Urquiza
+	Muller
+	ElCalden
+	Fiori
+	LaBoutiqueDelPan
+	Kleja
+	Quaglia
+	SSG
+	LNS-Todas
+	Lyris
+	LyrisCDP
+30/12/2026
+	Campos anteriores que faltaban en algunas empresas
+
+	cabecpra.idzona e iddeposito int default 0: Juma, Urquiza, LyrisCDP, LNS Alem
+	producto.idprodbase int default 0: Urquiza
+	comprobante.idclasecomp int default 0 (con el update): Muller
+	rubro.esconcepto numeric(1) default 0: Fiori
+	ctacte.fechanac datetime default getdate(): Kleja
+	deposito.sucursal int default 0: LNS central y Casanova

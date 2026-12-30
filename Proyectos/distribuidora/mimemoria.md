@@ -99,3 +99,4 @@ ERP que usan varias empresas: Juma, Kleja, Tapia, Urquiza, Quaglia, Fiori, SSG, 
 | Base de Lyris al día y `desvio_porc` | 236 |
 | Tabla `auditavta`: dónde está creada y dónde falta | 245 |
 | Campo `producto.stockminweb`: dónde falta | 252 |
+| LNS central no abría, beneficios y orden para agregar campos (Sync) | 261 |

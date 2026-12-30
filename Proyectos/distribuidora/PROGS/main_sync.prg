@@ -24,7 +24,7 @@ lldesarrollo=(_vfp.startmode()#4)
 _vfp.AutoYield = .f.
 
 lctituloGestion = "Sync de Datos"
-lcVersion = "01.03.10"
+lcVersion = "01.03.11"
 
 If !lldesarrollo
    If f_activawin(lctituloGestion)

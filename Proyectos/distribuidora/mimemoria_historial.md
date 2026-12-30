@@ -245,15 +245,23 @@ Detalle completo en `E:\GitHub\xsoftai\Proyectos\autorias\urquiza\memorias.md` y
 ## Tabla `auditavta` (29/12/2026)
 - Registro de productos borrados sin facturar. Script y programa propuesto: `Docs\propuestas\20261229\auditavta.sql` y `auditavta_borrados.prg`.
 - **Creada en PRODUCCION a pedido de Marcos** (20 columnas, 4 índices, vacía): Juma, Tapia, Urquiza, Muller, El Caldén, Fiori, La Boutique (`lbp-1`), Kleja, Quaglia y LNS central, Alsina, Las Heras, Donado, Casanova, 3 Sargentos, Villa Mitre y Saliquelló.
-- También en Lyris CDP y Lyris. **Faltan tabla y SP (sin conexión el 29/12):** SSG y LNS Alem.
+- También en Lyris CDP y Lyris. SSG y LNS Alem: tabla y SP creados el 30/12 (21 bases, están todas).
 - **SP `auditavta_grabar` y `auditavta_listado`** (agregados al script el 29/12 a las 19:12): creados en las mismas 19 bases y comparados con el script. También en la local de La Boutique (MARCOS-HP), igual a `lbp-1`. El `.prg` no se probó.
 - El programa registra solo donde existe `auditavta_grabar` (ya no mira la tabla), con el exe que lo incluya; donde no existe, no hace nada. Orden del `.prg`: tabla y Sync de la central primero, sucursales después.
 
 ## Campo `producto.stockminweb` (29/12/2026)
 - Lo graba `abmproducto`; no figuraba en `Versiones.txt`, solo en `SCRIP_SQL\Cambios_Al_20260914.sql`. `int`, default 0.
 - **Agregado en PRODUCCION con OK de Marcos:** La Boutique (`lbp-1`), Muller, El Caldén y LNS central, Casanova y Donado. Marcos lo agregó en su local de La Boutique.
-- En LNS Donado (`nuevasirena6`) quedó además una columna vieja mal escrita, `stocminweb`; no se borró. **Sin revisar (sin conexión):** LNS Alem y SSG. Lyris y Lyris CDP lo tienen.
+- En LNS Donado (`nuevasirena6`) quedó además una columna vieja mal escrita, `stocminweb`; no se borró. LNS Alem, Lyris y Lyris CDP lo tienen. SSG: agregado el 30/12. También el 30/12 se agregaron en PRODUCCION `comprobante.regisl` (default 0) y `ctacte.fechanac` (default `getdate()`) en SSG y Fiori, que estaban en `Versiones.txt`; los registros viejos quedan en NULL.
 - Para controlar una base no alcanza con compararla con otra de la misma empresa: usar también varias empresas y los `updatenamelist` de las pantallas.
 - En La Boutique faltan además campos de `comivende`, `canalvta`, `fletecarga`, `fleteplanilla`, `cuerruta`, `conexion`, `afenpedido` y `prefijoctacte`; no se agregaron (importan solo si usa esas pantallas).
-- **Largo de `nombre` (29/12):** `cuerfac` tenía 40 en LNS central, LNS Casanova, Urquiza y La Boutique (`lbp-1`); se amplió a 100 en PRODUCCION con OK de Marcos, igual que las demás (sin revisar LNS Alem y SSG; Lyris ya tiene 100); `dcuerfac` y `ancuerfac` tienen 40 en todas. Con 40 no daba error: en Urquiza los artículos de más de 40 letras se grababan cortados. Falta ver si con 100 salen completos.
+- **Largo de `nombre` (29/12):** `cuerfac` tenía 40 en LNS central, LNS Casanova, Urquiza y La Boutique (`lbp-1`); se amplió a 100 en PRODUCCION con OK de Marcos, igual que las demás (LNS Alem, Lyris y SSG ya tienen 100); `dcuerfac` y `ancuerfac` tienen 40 en todas. Con 40 no daba error: en Urquiza los artículos de más de 40 letras se grababan cortados. Falta ver si con 100 salen completos.
 - **Local de La Boutique (29/12):** `cuerfac.nombre` a 100, `codartprod` a 15 y `fidelizados_cuerfac.sql`. En `lbp-1` solo `cuerfac.nombre`.
+
+## LNS central: el ERP no abría y campos de beneficios (30/12/2026)
+- **Causa:** `regfacpub` del exe del 30/12 pide `idbeneficio`, `tipobenef` y `puntosbenef` en su cursor de `cuerfac`; la base no los tenía. En el log aparece como "El archivo 'csrcuerfac.dbf' no existe" (10:38). El Sync no era el problema.
+- **Regla:** antes de distribuir un exe con campos nuevos en `regfacpub`, agregar los campos en TODAS las bases.
+- **Beneficios:** `fidelizados_cuerfac.sql` corrido el 30/12 en PRODUCCION a pedido de Marcos en las 21 bases (Juma ya lo tenía): 16 columnas en 8 tablas.
+- **Campos de `Versiones.txt` que faltaban, agregados el 30/12:** detalle al final de `Versiones.txt`. En `cabecpra`, `producto.idprodbase`, `esconcepto`, `fechanac` y `deposito.sucursal` los registros viejos quedan en NULL; `idclasecomp` de Muller se cargó con el update (43 de 43).
+- **Orden para agregar campos con LNS:** central, cerrar y abrir el Sync de la central, y recién después las sucursales. `onegocio.extraer_unir` asigna cada campo del TXT a un cursor cargado en memoria: si la sucursal manda un campo que ese cursor no tiene, da 1734 "No se encuentra la propiedad ..." y el comprobante queda en espera hasta reabrir el Sync (pasó con `DESVIO_PORC` el 29 y 30/12).
+- **1939 "Incoherencia en WITH/ENDWITH" en el Sync:** según el código, sale del `LOOP` dentro del `TRY` de `buscarfilexml` cuando el TXT ya se movió junto con otro del mismo comprobante. Parece inofensivo; sin probar.
