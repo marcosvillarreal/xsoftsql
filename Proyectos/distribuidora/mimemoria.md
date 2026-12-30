@@ -8,6 +8,7 @@ Leer este archivo al empezar. Resumen armado el 26/12/2026 a partir de las notas
   - Los "(línea N)" que aparecen ahí son de `E:\GitHub\xsoftai\Proyectos\GMSmart\mimemoria_historial.md`.
 - **`E:\GitHub\xsoftai\Proyectos\pendientes.md`:** única lista de pendientes. Mirar las secciones "distribuidora" y "Envío de comprobantes por email".
 - **`conocimiento\`:** planes y notas por tema.
+- **`E:\GitHub\xsoftsql\Desarrollo\Herramientas\GUIA_FORMS_VFP.md`:** cómo pasar los binarios de VFP (`.scx`, `.vcx`) a texto y al revés con FoxBin2Prg. Leerla antes de abrir o editar un formulario o una clase: sección 3 para leer, sección 4 para editar.
 - Si las notas se contradicen, vale lo más nuevo, y siempre verificar contra el código.
 - Nunca escribir contraseñas ni tokens en un `.md`.
 
@@ -64,9 +65,9 @@ ERP que usan varias empresas: Juma, Kleja, Tapia, Urquiza, Quaglia, Fiori, SSG, 
 | Uso de listados (`gm_uso`) | Activo solo en la base de Tapia; falta compilar e instalar el exe |
 | Remito de logística, Tapia (`FORMS\stock\regstock_v1`) | Armado, sin probar |
 | Editor de menú (`frmeditmenu_v1`) | Armado, sin abrir en el sistema. No usar el `frmeditmenu` original: puede dejar el menú vacío |
-| Lentitud de `regfacpub` | Índice creado en LNS y Quaglia; falta 3 Sargentos |
+| Lentitud de `regfacpub` | Índice creado en Quaglia y en LNS completa (3 Sargentos el 28/12) |
 | Precios desde archivo (LNS) | El diseño sigue en GMSmart |
-| Errores en sucursales de LNS | Relevados el 27/12 en 5 de 8. Siguen con el exe del 18-19/12: "Otra persona está usando el registro" (`grid2_control`, causa sin confirmar) y `COSTO` (`buscoproducto`). Antes de volver a buscar, leer el historial |
+| Errores en sucursales de LNS | Relevados el 27 y 28/12 en las 8. Bases listas para la 2.4.43; al instalarla, volver a contar desde la fecha del exe nuevo. Siguen con el exe del 18-19/12: "Otra persona está usando el registro" (`grid2_control`, causa sin confirmar) y `COSTO` (`buscoproducto`). Antes de volver a buscar, leer el historial |
 
 **Más adelante, sin diseñar:** en `regstockpub`, reemplazar la anulación por un contraasiento y la opción de copiar el comprobante.
 
@@ -93,3 +94,8 @@ ERP que usan varias empresas: Juma, Kleja, Tapia, Urquiza, Quaglia, Fiori, SSG, 
 | Internos automáticos en los asientos | 160 |
 | Registro de uso de listados | 179 |
 | Errores del ERP en sucursales de LNS | 181 |
+| Cómo llega `gestion.exe` a las sucursales de LNS (SyncGM) | 227 |
+| Base de Lyris CDP al día con `Versiones.txt` | 220 |
+| Base de Lyris al día y `desvio_porc` | 236 |
+| Tabla `auditavta`: dónde está creada y dónde falta | 245 |
+| Campo `producto.stockminweb`: dónde falta | 252 |

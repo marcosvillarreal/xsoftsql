@@ -10,10 +10,10 @@ GOAPP.IDEJERCICIOACTUAL = goapp.idejercicio
 goapp.ejercicio = CsrDetaConta.ejercicio
 
 
-GOAPP.IDUSUARIO =1100000008 &&1
-goapp.terminal = 6
-goapp.sucursal = 1
-goapp.idsucursal = 1100000001
+GOAPP.IDUSUARIO =13 &&1
+goapp.terminal = 1
+goapp.sucursal = 2
+goapp.idsucursal = 1100000002
 OAVISAR.USUARIO('GOAPP.IDEJERCICIO = '+STR(GOAPP.IDEJERCICIO)+CHR(13);
 + 'GOAPP.IDUSUARIO = '+STR(GOAPP.IDUSUARIO)+CHR(13)+;
 'GOAPP.SUCURSAL10 = '+STR(GOAPP.SUCURSAL10)+CHR(13)+;

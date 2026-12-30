@@ -528,6 +528,9 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 23/10/2026
 	SSG
 	Muller
+28/12/2026
+	Lyris (solo esconcepto, sin tablas de pesajes)
+	LyrisCDP (verificado)
 
 29/10/2026
 	Comprobante
@@ -538,6 +541,9 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 19/11/2026
 	LNS - Todas
 	Muller
+28/12/2026
+	Lyris
+	LyrisCDP (verificado)
 	
 		BEGIN TRANSACTION
 	GO
@@ -574,6 +580,9 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	SSG
 	Quaglia
 	Tapia
+28/12/2026
+	Lyris
+	LyrisCDP (verificado)
 	
 20/11/2026
 	Ctacte
@@ -607,6 +616,8 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	Kleja
 10/12/2026
 	LNS-Todas
+28/12/2026
+	Lyris
 18/10/2026
 	Script producto-20261218.sql
 	
@@ -620,6 +631,9 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	SSG
 	Kleja
 	Muller
+28/12/2026
+	Lyris
+	LyrisCDP
 24/12/2026
 	bonicatectacte-20261224.sql
 	pedipdap-20261224.sql
@@ -635,14 +649,77 @@ Pmbio34EchHEExRwUkForCdjscgH9vnRhNVnxCVbHdQ=
 	Kleja
 	Quaglia
 	LNS-Todas
+28/12/2026
+	Lyris
+	LyrisCDP
+28/12/2026
+	Producto
+		desvio_porc numeric(5,2) default 0
 
+		ALTER TABLE producto ADD desvio_porc NUMERIC(5,2) DEFAULT 0 WITH VALUES;
 
+	Juma
+	Tapia
+	Urquiza
+	Muller
+	ElCalden
+	Fiori
+	LaBoutiqueDelPan
+	Kleja
+	Quaglia
+	LNS-Todas
+	Lyris
+	LyrisCDP
+29/12/2026
+	SSG
+28/12/2026
+	Cuerfac
+		desvio_porc numeric(5,2) default 0 (en las tablas grandes los renglones anteriores quedan en NULL)
 
+		ALTER TABLE cuerfac ADD desvio_porc NUMERIC(5,2) DEFAULT 0;
 
-	
-	
-	
+	Juma
+	Tapia
+	Urquiza
+	Muller
+	ElCalden
+	Fiori
+	LaBoutiqueDelPan
+	Kleja
+	Quaglia
+	LNS-Todas
+	Lyris
+	LyrisCDP
+29/12/2026
+	SSG
+29/12/2026
+	auditavta.sql (Docs\propuestas\20261229, completo: tabla + SP auditavta_grabar y auditavta_listado)
 
+	Juma
+	Tapia
+	Urquiza
+	Muller
+	ElCalden
+	Fiori
+	LaBoutiqueDelPan
+	Kleja
+	Quaglia
+	LNS (central, Alsina, Las Heras, Donado, Casanova, 3 Sargentos, Villa Mitre, Saliquello; falta Alem)
+	Lyris
+	LyrisCDP
+29/12/2026
+	Producto
+		stockminweb int default 0 (esta en Cambios_Al_20260914.sql)
 
+	LaBoutiqueDelPan
+	Muller
+	ElCalden
+	LNS (central, Casanova, Donado)
+	(verificado que ya lo tenian: Juma, Tapia, Urquiza, Fiori, Kleja, Quaglia, LNS Alsina, Las Heras, 3 Sargentos, Villa Mitre, Saliquello, Lyris, LyrisCDP)
+29/12/2026
+	Cuerfac
+		nombre varchar(100) update
 
-
+	Urquiza
+	LaBoutiqueDelPan
+	LNS (central, Casanova)

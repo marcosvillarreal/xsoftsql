@@ -39,3 +39,83 @@ xml.parsers.expat.ExpatError: syntax error: line 1, column 49
 04-11-2026 12:06:09 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSLUM Version 3.03c WSLUM InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSLUMConexion Exitosaappserver status OKdbserver status OKauthserver status OKConsultando liquidacion.....Consultando impuestos.....WSLUM.ConsultarUltimoComprobante(27,8)Consultamos la fecha del ultimo comprobanteWSLUM.ConsultarLiquidacion(27,8,2)Fecha Ulti: 04-11-2026Proceso:SolitarCAE_solicitar_informar:ONProceso:SolitarCAE_solicitar_informar:OFF
 04-11-2026 12:11:41 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSLUM Version 3.03c WSLUM InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSLUMConexion Exitosaappserver status OKdbserver status OKauthserver status OKConsultando liquidacion.....Consultando impuestos.....WSLUM.ConsultarUltimoComprobante(27,8)Consultamos la fecha del ultimo comprobanteWSLUM.ConsultarLiquidacion(27,8,2)Fecha Ulti: 04-11-2026Proceso:SolitarCAE_solicitar_informar:ONProceso:SolitarCAE_solicitar_informar:OFF
 04-11-2026 15:47:58 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsTA recuperadoWSLUM Version 3.03c WSLUM InstallDir C:\GMSOLU~1\PyAfipWsEnviando TAConectando al servicio WSLUMConexion Exitosaappserver status OKdbserver status OKauthserver status OKConsultando liquidacion.....Consultando impuestos.....WSLUM.ConsultarUltimoComprobante(27,9)Llamada: WSLUM.AutorizarLiquidacionOrden:110000046794Llamada: WSLUM.AutorizarLiquidacion2078: Error en la generación de la liquidación, la misma debe ser única por período, CUIT Operador Comercial, CUIT productor y número de tambo interno.Llamada: WSLUM.AutorizarLiquidacion2078: Error en la generación de la liquidación, la misma debe ser única por período, CUIT Operador Comercial, CUIT productor y número de tambo interno.
+29-12-2026 17:39:21 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionError al cargar el certificado crtCodigo error afip:*****Numero de Error: 1429Linea de codigo de error: cms = WSAA.SignTRA(tra, cRuta + this.pcrt, cRuta + this.pkey) && Cert. DemoProcedimiento: sw_wsaa_iniciarError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+.Exepción: TypeError: 'FileNotFoundError' object is not subscriptable
+Traceback: Traceback (most recent call last):
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsaa.py", line 447, in SignTRA
+  File "pyafipws\wsaa.py", line 263, in sign_tra
+  File "pyafipws\wsaa.py", line 132, in sign_tra_new
+FileNotFoundError: [Errno 2] No such file or directory: b'J:\\XSOFTSQL\\PROYECTOS\\DISTRIBUIDORA\\AfipCert\\lbp.crt                                                                                   '
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+
+29-12-2026 18:46:54 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionError al cargar el certificado crtCodigo error afip:*****Numero de Error: 1429Linea de codigo de error: cms = WSAA.SignTRA(tra, cRuta + this.pcrt, cRuta + this.pkey) && Cert. DemoProcedimiento: sw_wsaa_iniciarError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+.Exepción: TypeError: 'FileNotFoundError' object is not subscriptable
+Traceback: Traceback (most recent call last):
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsaa.py", line 447, in SignTRA
+  File "pyafipws\wsaa.py", line 263, in sign_tra
+  File "pyafipws\wsaa.py", line 132, in sign_tra_new
+FileNotFoundError: [Errno 2] No such file or directory: b'J:\\XSOFTSQL\\PROYECTOS\\DISTRIBUIDORA\\AfipCert\\lbp.crt                                                                                   '
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+
+29-12-2026 18:48:28 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionError al cargar el certificado crtCodigo error afip:*****Numero de Error: 1429Linea de codigo de error: cms = WSAA.SignTRA(tra, cRuta + this.pcrt, cRuta + this.pkey) && Cert. DemoProcedimiento: sw_wsaa_iniciarError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+.Exepción: TypeError: 'FileNotFoundError' object is not subscriptable
+Traceback: Traceback (most recent call last):
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsaa.py", line 447, in SignTRA
+  File "pyafipws\wsaa.py", line 263, in sign_tra
+  File "pyafipws\wsaa.py", line 132, in sign_tra_new
+FileNotFoundError: [Errno 2] No such file or directory: b'J:\\XSOFTSQL\\PROYECTOS\\DISTRIBUIDORA\\AfipCert\\lbp.crt                                                                                   '
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+
+29-12-2026 19:39:05 , Iniciando FeedBackWSSA Version 3.13b WSSA InstallDir C:\GMSOLU~1\PyAfipWsCertificados ProduccionError al cargar el certificado crtCodigo error afip:*****Numero de Error: 1429Linea de codigo de error: cms = WSAA.SignTRA(tra, cRuta + this.pcrt, cRuta + this.pkey) && Cert. DemoProcedimiento: sw_wsaa_iniciarError VFP: Código de excepción OLE IDispatch 0 de Python COM Server Internal Error: Unexpected Python Error: Traceback (most recent call last):
+  File "win32com\server\policy.py", line 298, in _Invoke_
+  File "win32com\server\policy.py", line 303, in _invoke_
+  File "win32com\server\policy.py", line 631, in _invokeex_
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+.Exepción: TypeError: 'FileNotFoundError' object is not subscriptable
+Traceback: Traceback (most recent call last):
+  File "pyafipws\utils.py", line 191, in capturar_errores_wrapper
+  File "pyafipws\wsaa.py", line 447, in SignTRA
+  File "pyafipws\wsaa.py", line 263, in sign_tra
+  File "pyafipws\wsaa.py", line 132, in sign_tra_new
+FileNotFoundError: [Errno 2] No such file or directory: b'J:\\XSOFTSQL\\PROYECTOS\\DISTRIBUIDORA\\AfipCert\\lbp.crt                                                                                   '
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pyafipws\utils.py", line 193, in capturar_errores_wrapper
+TypeError: 'FileNotFoundError' object is not subscriptable
+

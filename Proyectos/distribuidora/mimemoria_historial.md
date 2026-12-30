@@ -180,7 +180,7 @@ Detalle completo en `E:\GitHub\xsoftai\Proyectos\autorias\urquiza\memorias.md` y
 
 ## Errores del ERP en las sucursales de La Nueva Sirena (relevado el 27/12/2026, solo lectura)
 - **Dónde mirar:** `Logs\Error_AAAAMMDDhhmmss.txt` (uno por falla, con la pila de llamadas) y `Logs\Log_AAAAMMDD.txt` (en el 109 agrega Lock, Buffering y DataSession). `TempError\errorcae.txt` es solo CAE. Carpeta del ERP: `C:\Aplicaciones\LNSirena` en alem y donado; `C:\GMSolutions\LNSirena` en urquiza (Casanova), vmitre y saliquello.
-- **Acceso:** red Tailscale 6b77, WinRM con `E:\GitHub\xsoftai\Proyectos\GMErpMCP\datos\cred_lns_<sucursal>.xml`. **Sin ver:** alsina, lasheras y 3sargentos (sin conexión el 27/12).
+- **Acceso:** red Tailscale 6b77, WinRM con `E:\GitHub\xsoftai\Proyectos\GMErpMCP\datos\cred_lns_<sucursal>.xml`. Alsina, lasheras y 3sargentos se leyeron el 28/12 (ver al final de esta sección).
 - **Fecha de `gestion.exe`:** 18/12 ~11:00 en alem, donado, vmitre y saliquello; 19/12 20:10 en urquiza. Todos de 43.207.495 bytes. Para saber si algo sigue, contar solo los errores posteriores a esa fecha.
 - **La línea que informa el error no sirve:** el exe sale con número de línea 0 y el texto de "Linea" puede no ser el que falló. Guiarse por la pila.
 
@@ -204,3 +204,56 @@ Detalle completo en `E:\GitHub\xsoftai\Proyectos\autorias\urquiza\memorias.md` y
 - **Qué ve el operador** (`PROGS\syserror.prg`): con los errores 12 y 13 el sistema se cierra (`QUIT`); con los demás se descarga el formulario activo y se abre `frmlogout`.
 - **`LOFILE`, hueco en `generartxt`:** `loFile` es LOCAL y arranca en `.F.`, así que `TYPE('loFile')$'XU'` no detecta que el archivo no se abrió (da `L`). Afectó a saliquello (02 al 17/12) y urquiza (05 al 10/12). SIN VERIFICAR si faltan comprobantes de esos días en la central.
 - **vmitre 09/12 16:24:** error 1410 (no se pueden crear archivos temporales) en `ofaccae.grabardato` y 1591 a las 16:25, con reinicio. SIN VERIFICAR si la venta quedó grabada.
+
+### Las tres que faltaban y requisitos de la versión 2.4.43 (28/12/2026)
+- **Exe del 18/12** (09:42 en alsina, 11:01 en lasheras y 3sargentos), 43.207.495 bytes, en `C:\Aplicaciones\LNSirena`. **Alsina tiene además** `C:\GMSolutions\LNSirena` (se ejecuta como `e:\gmsolutions\lnsirena`), con su propio exe y sus propios `Logs`: actualizar y mirar las dos.
+- **Alsina, 6 errores con ese exe** (más 2 en la segunda carpeta, al abrir el menú y ventas el 18/12): `CLEYENDADTO` 18/12 19:59, 109 en `regstock` 19/12 20:07 (con `OSMTP` y 114 en los 16 s siguientes), argumento no válido 20/12, `COSTO` 26/12.
+- **Las Heras, 2:** 109 en `regstockpub` 22/12 07:33 y 114 a los 3 s.
+- **3 Sargentos, 8:** argumento no válido 19/12 y 21/12 (3 seguidos en `grid1_keypress`), `COSTO` 19/12, `FontSize` de `txtExprBuscada` 19/12, `OSMTP` 19/12, `systray` 28/12 08:54 (carpeta temporal). Ningún 109.
+- **`CLEYENDADTO`:** alsina tuvo 22 del 10 al 17/12 y 3sargentos 3; con el exe del 18/12 solo alsina y alem, ambos el mismo 18/12. No volvió después.
+- **`OSMTP no es un objeto` (1924):** sale segundos después de otro error, con alias `FILEADJUNTOS`. Parece el envío del aviso de error por email que falla; sin confirmar.
+- **Requisitos en la base:** `regfacpub` filtra por `producto.esinsumo=0`; sin ese campo no abre. Verificado el 27 y 28/12 en la central y las 8 sucursales: `esinsumo`, `iddepprod`, `bonicatectacte`, `seteotermi.observacion` y `pedipda.lat`, y ningún `esinsumo` en NULL.
+- **Índice `IX_maopera_terminal_caja_turno`:** faltaba solo en 3 Sargentos; creado el 28/12 en PRODUCCION (`nuevasirena9`) con OK de Marcos. Ya está en todas.
+- **SQL de cada sucursal:** `E:\GitHub\xsoftai\Proyectos\GMSmart\backend\config_api.nuevasirena_<sucursal>.json`. El usuario de WinRM no tiene acceso a las bases.
+- **Próximo control:** contar desde la fecha del exe nuevo de cada sucursal.
+
+## Lyris CDP: base puesta al día con `Versiones.txt` (28/12/2026)
+- **Base:** `lyriscdp-server\sql2025,1170`, `libreria` (red aa38). La conexión sale del `CFCONFIG.INI` del proyecto (bloque comentado de lyrisCDP); el usuario de WinRM no entra a la base. ERP en `C:\Aplicaciones\Comercio`, exe del 08/09/2026. Facturan con origen `FAC`.
+- **Agregados en PRODUCCION con OK de Marcos (11 campos):** `comivende.feccorte` y `fecinicio`, `rubro.infstock`, `deposito.sucursal`, `producto.esproduccion`, `esinsumo`, `idprodbase` e `iddepprod`, `pedipda.lat` y `lng`, `seteotermi.observacion`.
+- **Valores:** `infstock` = 1 en los 8 rubros (decisión de Marcos; la nota de `Versiones.txt` dice 0), `esproduccion` = 1, `esinsumo`, `idprodbase` e `iddepprod` = 0. `deposito.sucursal` quedó NULL en los 4 depósitos, como en el script.
+- **No agregados:** `cabecpra.idzona` e `iddeposito` (Juma tampoco los tiene) y el índice de `maopera` (tabla de 19 mil filas).
+- **Sin revisar:** las causas de los 39 errores del ERP desde el 08/09 (13 son "No se encuentra el alias").
+
+## Cómo llega `gestion.exe` a las sucursales de LNS (28/12/2026, solo lectura)
+- **SyncGM lo descarga** de la central a su carpeta `erp\`, y **se instala cuando salen del ERP y vuelven a entrar** (dicho por Marcos el 28/12). Mirar las dos fechas: descargado e instalado. Sin explicar: en donado y urquiza el ERP se abrió después de la descarga (11:46 y 12:34) y seguía el exe anterior.
+- **Carpeta de SyncGM:** `C:\GMSolutions\SyncGM` (alem, lasheras, urquiza, vmitre, saliquello), `C:\GMSolutions\GMSync` (donado), `C:\Aplicaciones\GMSync` (alsina, 3sargentos).
+- **Al 28/12 12:35:** exe del 26/12 09:36 (43.791.188 bytes) instalado solo en la central (`D:\Aplicaciones\LNSirena`). Descargado sin instalar en alsina, lasheras, donado, urquiza y saliquello. Sin descargar en alem, 3sargentos y vmitre: `syncgm_service` no estaba corriendo.
+- **Con SyncGM parado tampoco salen los comprobantes:** quedan en `outbox` (alem 34, vmitre 38, 3sargentos 15, todos del 28/12).
+- **Alsina:** la segunda carpeta `C:\GMSolutions\LNSirena` no se usa desde el 19/12 01:04; la que está en uso es `C:\Aplicaciones\LNSirena`.
+- **Segundo control, 28/12 14:58:** instalado en la central y **alsina** (ERP abierto 14:03, 0 errores; SyncGM había arrancado 13:42). **Volver a entrar no alcanzó en lasheras (13:52) ni donado (13:50):** ya lo tenían descargado y siguen con el del 18/12. Causa SIN CONFIRMAR; falta ver quién copia de `erp\` a la carpeta del ERP. Saliquello no salió del ERP desde las 07:01. `syncgm_service` parado en alem, vmitre, 3sargentos y ahora también urquiza (outbox 58, 91, 28 y 12). Alem volvió a dar 109 y 114 a las 13:54, con el exe viejo.
+- **Tercer control, 29/12 12:28:** exe del 26/12 en la central, alsina, donado, vmitre y saliquello. Siguen con el del 18-19/12: lasheras (ERP abierto 28/12 20:17), urquiza (29/12 08:19) y 3sargentos (lo descargó 07:36, al mismo tiempo que abrió el ERP). Alem no respondió. **Error `COSTO` con el exe nuevo:** alsina 28/12 22:25 (`buscoproducto.bindeargrid`), así que no está corregido. Donado dio argumento no válido (`grid1_keypress`) 28/12 21:55, sin saber con qué exe. SyncGM parado en alsina (outbox 31) y lasheras (43); en vmitre hay 3 copias abiertas a la vez; en urquiza corre desde `C:\GMSolutions\LNSirena\SyncGM`.
+
+## Lyris y campo `desvio_porc` (28/12/2026)
+- **`producto.desvio_porc`** `numeric(5,2)` default 0 `WITH VALUES`: aplicado en 20 bases de PRODUCCION con OK de Marcos (lista en `Versiones.txt`). SSG (`ssg-server\sql2019`, `distssg`) se agregó el 29/12: son 21.
+- **Base de Lyris:** `lyris-server\sql2014,1170`, base `libreria` (red aa38; el servidor es `MOSTRADORVIED\SQL2019`). El bloque comentado de `CFCONFIG.INI` dice base `lyris`, que ya no existe. Mismo usuario que Lyris CDP.
+- **Agregados en PRODUCCION con OK de Marcos (10 campos y 1 SP):** `rubro.esconcepto`, `comprobante.regisl`, `ctacte.fechanac`, `producto.esproduccion`, `esinsumo`, `idprodbase` e `iddepprod`, `pedipda.lat` y `lng`, `seteotermi.observacion` y `sp_gms_pesaje_desimputar` vacío.
+- **Valores:** `esproduccion` = 1; `esinsumo`, `idprodbase`, `iddepprod`, `esconcepto` y `regisl` = 0; `infstock` = 0 en los 9 rubros (decisión de Marcos; en Lyris CDP es 1). `fechanac`, `lat` y `lng` NULL.
+- **No agregados:** tablas de pesajes (Lyris CDP las tiene; sin revisar si alguna pantalla las abre) e índice de `maopera` (28 mil filas). `deposito.sucursal` NULL en los 4 depósitos. No se probó ninguna pantalla.
+- **`cuerfac.desvio_porc`** `numeric(5,2)` default 0: aplicado el 28/12 en las mismas 20 bases de PRODUCCION, a pedido de Marcos. SSG se agregó el 29/12, con los renglones viejos en 0. Solo en `cuerfac`; no en `ncuerfac`, `dcuerfac` ni `ancuerfac` (ya tenían columnas distintas).
+  - **Renglones viejos en 0:** Muller, El Caldén, Lyris, Lyris CDP y LNS urquiza, 3sargentos y vmitre. **En NULL** (tabla de más de 150 mil renglones, para no frenar ventas): Juma, Tapia, Urquiza, Fiori, La Boutique, Kleja, Quaglia y LNS central, alsina, alem, lasheras, donado y saliquello. En consultas usar `ISNULL(desvio_porc,0)`.
+
+## Tabla `auditavta` (29/12/2026)
+- Registro de productos borrados sin facturar. Script y programa propuesto: `Docs\propuestas\20261229\auditavta.sql` y `auditavta_borrados.prg`.
+- **Creada en PRODUCCION a pedido de Marcos** (20 columnas, 4 índices, vacía): Juma, Tapia, Urquiza, Muller, El Caldén, Fiori, La Boutique (`lbp-1`), Kleja, Quaglia y LNS central, Alsina, Las Heras, Donado, Casanova, 3 Sargentos, Villa Mitre y Saliquelló.
+- También en Lyris CDP y Lyris. **Faltan tabla y SP (sin conexión el 29/12):** SSG y LNS Alem.
+- **SP `auditavta_grabar` y `auditavta_listado`** (agregados al script el 29/12 a las 19:12): creados en las mismas 19 bases y comparados con el script. También en la local de La Boutique (MARCOS-HP), igual a `lbp-1`. El `.prg` no se probó.
+- El programa registra solo donde existe `auditavta_grabar` (ya no mira la tabla), con el exe que lo incluya; donde no existe, no hace nada. Orden del `.prg`: tabla y Sync de la central primero, sucursales después.
+
+## Campo `producto.stockminweb` (29/12/2026)
+- Lo graba `abmproducto`; no figuraba en `Versiones.txt`, solo en `SCRIP_SQL\Cambios_Al_20260914.sql`. `int`, default 0.
+- **Agregado en PRODUCCION con OK de Marcos:** La Boutique (`lbp-1`), Muller, El Caldén y LNS central, Casanova y Donado. Marcos lo agregó en su local de La Boutique.
+- En LNS Donado (`nuevasirena6`) quedó además una columna vieja mal escrita, `stocminweb`; no se borró. **Sin revisar (sin conexión):** LNS Alem y SSG. Lyris y Lyris CDP lo tienen.
+- Para controlar una base no alcanza con compararla con otra de la misma empresa: usar también varias empresas y los `updatenamelist` de las pantallas.
+- En La Boutique faltan además campos de `comivende`, `canalvta`, `fletecarga`, `fleteplanilla`, `cuerruta`, `conexion`, `afenpedido` y `prefijoctacte`; no se agregaron (importan solo si usa esas pantallas).
+- **Largo de `nombre` (29/12):** `cuerfac` tenía 40 en LNS central, LNS Casanova, Urquiza y La Boutique (`lbp-1`); se amplió a 100 en PRODUCCION con OK de Marcos, igual que las demás (sin revisar LNS Alem y SSG; Lyris ya tiene 100); `dcuerfac` y `ancuerfac` tienen 40 en todas. Con 40 no daba error: en Urquiza los artículos de más de 40 letras se grababan cortados. Falta ver si con 100 salen completos.
+- **Local de La Boutique (29/12):** `cuerfac.nombre` a 100, `codartprod` a 15 y `fidelizados_cuerfac.sql`. En `lbp-1` solo `cuerfac.nombre`.

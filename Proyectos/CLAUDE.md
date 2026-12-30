@@ -18,3 +18,8 @@ Son las mismas de `E:\GitHub\xsoftai\Proyectos\CLAUDE.md`: si cambia una, actual
 ## Claves
 - Nunca escribir contraseñas ni tokens en un `.md`: anotar en qué archivo
   están (`CFCONFIG.INI` del proyecto, `config_api.json` de cada empresa, `.env`).
+
+## Formularios y clases de VFP (solo xsoftsql, no va en el de xsoftai)
+- Para pasar los binarios (`.scx`, `.vcx`) a texto y al revés con FoxBin2Prg,
+  leer antes `E:\GitHub\xsoftsql\Desarrollo\Herramientas\GUIA_FORMS_VFP.md`:
+  sección 3 para leer, sección 4 para editar.
